@@ -3,26 +3,18 @@ import { createChecker } from '../lib/engine.js';
 import { SAMPLE_ANSWER } from '../lib/samples.js';
 import { loadAgentConfig } from '../lib/settings.js';
 import ClaimCard from './ClaimCard.jsx';
-import PolicyUploader from './PolicyUploader.jsx';
 import AiReview from './AiReview.jsx';
-import PolicyManager from './PolicyManager.jsx';
 import AgentSettings from './AgentSettings.jsx';
 
-export default function Checker({ corpus, onCorpusChange, onReset }) {
+/**
+ * The policy set is bundled, so there is nothing to upload or edit: the page
+ * only takes an answer and judges it against the pack.
+ */
+export default function Checker({ corpus }) {
   const checker = useMemo(() => createChecker(corpus.policies, corpus.amendments), [corpus]);
   const [agent, setAgent] = useState(loadAgentConfig);
   const [text, setText] = useState('');
   const [result, setResult] = useState(null);
-
-  function applyCorpus(next) {
-    onCorpusChange(next);
-    setResult(null);
-  }
-
-  function resetCorpus() {
-    onReset();
-    setResult(null);
-  }
 
   function check(event) {
     event?.preventDefault();
@@ -37,8 +29,6 @@ export default function Checker({ corpus, onCorpusChange, onReset }) {
 
   return (
     <>
-      <PolicyUploader corpus={corpus} onLoad={applyCorpus} onReset={resetCorpus} />
-      <PolicyManager corpus={corpus} onCorpusChange={applyCorpus} />
       <AgentSettings config={agent} onChange={setAgent} />
 
       <form className="checker" onSubmit={check}>
@@ -51,7 +41,7 @@ export default function Checker({ corpus, onCorpusChange, onReset }) {
           onChange={(event) => setText(event.target.value)}
           onKeyDown={onKeyDown}
           rows={7}
-          placeholder="Example: Late work is penalised 5% per working day, capped at 20%…"
+          placeholder="Example: Remaining tuition must be settled by the end of week eight of the semester…"
           spellCheck="false"
         />
         <div className="checker__actions">

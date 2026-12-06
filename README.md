@@ -119,6 +119,10 @@ clause, then applies every register item to the clause it names: A2 replaces "50
 2.4, A7 replaces "12" with "14" in 9.4, and so on. The amended wording becomes the operative
 version, exactly as the register requires.
 
+The policies are **bundled** — the app has no upload box and no editor, so the judge cannot
+change the rules mid-demo. To change a policy: edit the markdown in `policies_text/`, run
+`node scripts/ingest.mjs`, then `npm run build`.
+
 ### How well it does
 
 `node scripts/eval.mjs` on the 84 labelled claims:
@@ -141,14 +145,13 @@ below 95%.
 
 | What | Where | Kept after reload |
 | --- | --- | --- |
-| Policies and amendments you uploaded or edited | `localStorage` key `hc.corpus.v2` | yes |
+| Policies and register | bundled at build time from `data/policies.json` and `data/amendments.json` | they never change |
 | Connection settings (route, agent id, model) | `localStorage` key `hc.agent.v1` | yes |
 | The answer you pasted | the page's memory only | no |
 | CAIMEX key | `.env`, on the server | yes, by design |
 
-Files are read in the browser with pdf.js — nothing is uploaded anywhere. *Back to sample
-policies* clears the stored corpus. Scanned PDFs are pictures with no text layer; the uploader
-warns you — export those as text first.
+Nothing is uploaded and nothing about the answer is stored: the paste box is checked in the tab
+and forgotten when you reload.
 
 ## How the AI part works
 
@@ -186,7 +189,7 @@ The **agent** route calls the assistant you built on CAIMEX: whatever knowledge 
 instructions you attached to it in the dashboard is what answers. The **gateway** route
 ignores the assistant and talks to the model directly — the cheap path on ordinary credit.
 
-Both are switched in the **Connection** card — its own card under *Manage policies*, always
+Both are switched in the **Connection** card — its own card above the answer box, always
 visible, no rebuild needed. *Test connection* reads the agent's name and model back
 (`GET /v1/assistants/<id>`) or counts the models the key can reach (`GET /v1/models`). The
 choice is remembered in the browser; `.env` only supplies the starting values:
@@ -213,8 +216,8 @@ proxy through `vite.config.js`. Keep `.env` out of git — it is already listed 
 ### When the AI is unavailable
 
 The checker needs no credit. With an empty workspace balance the agent route answers
-`HTTP 402`, the panel shows that in red, and nothing else changes: verdicts, quotes, uploading
-and editing all keep working.
+`HTTP 402`, the panel shows that in red, and nothing else changes: verdicts and quotes keep
+working.
 
 ## Creating the agent from scratch
 
@@ -229,7 +232,7 @@ Everything here happens on the CAIMEX site; the app just needs the Agent ID afte
 | **Description** | `Audits claims against the quoted policy clause.` (optional, helps you pick it later) |
 | **Model** | any chat model on the workspace, e.g. `Caimex2/deepseek-ai/DeepSeek-V4-Flash` |
 | **Instructions** | the block below, pasted whole |
-| **Knowledge** (optional) | your policies and the Amendments Register, e.g. the 14 PDFs + register |
+| **Knowledge** (optional) | the 14 policy files and the Amendments Register |
 | **Temperature, limits** | leave the defaults — the app wants JSON, not creativity |
 
 The knowledge files are a convenience: the agent can look up a clause while it thinks. It never
@@ -290,25 +293,6 @@ opens the page source.
 The app ships with a default Agent ID in `src/lib/settings.js`. After creating a new agent, paste
 its id into the Connection card (it is remembered in the browser), or set `VITE_CAIMEX_AGENT_ID`
 in `.env` to make it the default for everyone.
-
-## Managing the policies
-
-Two zones at the top: **Policies** and **Amendments register**. Drop PDF, text or JSON files,
-or click to choose them.
-
-**Manage policies** (below the zones) lists everything loaded, per document. It also holds the
-**institution name** used in the header and footer:
-
-- edit a clause's number, title or text
-- delete a clause, or a whole document with its clauses
-- add a clause, including to a new document
-- add, edit or delete an amendment (which clause it replaces, from which date)
-
-Clauses that an amendment overrides show an **amended** badge, and the edit form says so —
-otherwise you would edit text the checker never uses.
-
-Changes apply on the next check and survive a reload. *Back to the Mopane pack* resets to the
-bundled policies.
 
 ## Deploy on cPanel (`maimo.eineva.co.zw`)
 
@@ -422,8 +406,8 @@ they picked, so a regression is visible immediately.
 data/              Mopane pack (policies_text, practice items, labels) + generated corpus JSON
 scripts/           ingest.mjs (pack → corpus JSON), eval.mjs (score the pack), tests
 scripts/lib/       labels.mjs, the reader shared by eval and the engine test
-src/checker/       Checker, ClaimCard, PolicyUploader, PolicyManager, AgentSettings, AiReview
-src/lib/           engine, text, parse, pdfText, corpus, storage, samples, caimex, settings
+src/checker/       Checker, ClaimCard, AgentSettings, AiReview
+src/lib/           engine, text, samples, caimex, settings
 server.mjs         production: built app + API proxy
 start.cmd          double-click launcher: install, build, serve, open browser
 .env.example       template for .env (key, route defaults)

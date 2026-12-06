@@ -1,35 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Checker from './checker/Checker.jsx';
-import samplePolicies from '../data/policies.json';
-import sampleAmendments from '../data/amendments.json';
-import { clearStored, loadStored, saveStored } from './lib/storage.js';
-import { stats } from './lib/corpus.js';
+import policies from '../data/policies.json';
+import amendments from '../data/amendments.json';
 
-const SAMPLE_CORPUS = {
-  policies: samplePolicies,
-  amendments: sampleAmendments,
-  source: 'sample',
-  files: [],
-};
+// The pack is bundled at build time: no upload, no editing, nothing stored.
+const CORPUS = { policies, amendments };
 
 export default function App() {
-  const [corpus, setCorpus] = useState(() => loadStored() ?? SAMPLE_CORPUS);
-  const counts = stats(corpus);
-  const institution = corpus?.policies?.institution || 'University';
+  const counts = {
+    documents: policies.documents?.length ?? 0,
+    clauses: policies.clauses?.length ?? 0,
+    amendments: amendments.amendments?.length ?? 0,
+  };
+  const institution = policies.institution || 'University';
 
   useEffect(() => {
     document.title = `${institution} — Hallucination Hunt`;
   }, [institution]);
-
-  function applyCorpus(next) {
-    setCorpus(next);
-    saveStored(next);
-  }
-
-  function resetCorpus() {
-    clearStored();
-    setCorpus(SAMPLE_CORPUS);
-  }
 
   return (
     <>
@@ -81,12 +68,12 @@ export default function App() {
       </header>
 
       <main className="page-main">
-        <Checker corpus={corpus} onCorpusChange={applyCorpus} onReset={resetCorpus} />
+        <Checker corpus={CORPUS} />
       </main>
 
       <footer className="page-footer">
         <span className="page-footer__institution">{institution} · Academic Policy Office</span>
-        <span>Documents are parsed and matched in your browser. Nothing is uploaded.</span>
+        <span>Every claim is matched against the bundled policies in your browser.</span>
       </footer>
     </>
   );
