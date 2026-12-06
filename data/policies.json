@@ -1,0 +1,75 @@
+{
+  "institution": "Sample University",
+  "note": "SAMPLE POLICY SET — replace with the 14 policies you were given. Same schema, produced by scripts/ingest.mjs or edited by hand.",
+  "documents": [
+    { "id": "AR", "title": "Academic Regulations", "version": "2019" },
+    { "id": "AA", "title": "Assessment and Appeals Policy", "version": "2018" },
+    { "id": "RG", "title": "Research Degrees Handbook", "version": "2020" }
+  ],
+  "clauses": [
+    {
+      "id": "AR-4.2",
+      "document": "AR",
+      "clause": "4.2",
+      "title": "Late submission",
+      "effective_from": "2019-01-01",
+      "text": "Work submitted after the published deadline is subject to a penalty of 5% of the total available mark per working day, up to a maximum of 20%. Work submitted more than five working days late will receive a mark of zero."
+    },
+    {
+      "id": "AR-6.1",
+      "document": "AR",
+      "clause": "6.1",
+      "title": "Word limits",
+      "effective_from": "2019-01-01",
+      "text": "Assessed essays must not exceed the published word limit. A penalty of 10% of the awarded mark applies for every 500 words over the limit. Reference lists and appendices are excluded from the word count."
+    },
+    {
+      "id": "AA-3.4",
+      "document": "AA",
+      "clause": "3.4",
+      "title": "Special consideration",
+      "effective_from": "2018-09-01",
+      "text": "Applications for special consideration must be submitted within three working days of the affected assessment and must be supported by documentary evidence."
+    },
+    {
+      "id": "AA-7.2",
+      "document": "AA",
+      "clause": "7.2",
+      "title": "Appeals",
+      "effective_from": "2018-09-01",
+      "text": "A student may appeal an assessment outcome within 20 working days of the publication of results. An appeal must identify the ground of appeal and be lodged with the Examinations Office."
+    },
+    {
+      "id": "AA-9.1",
+      "document": "AA",
+      "clause": "9.1",
+      "title": "Academic integrity",
+      "effective_from": "2018-09-01",
+      "text": "Plagiarism, collusion and the reuse of previously submitted work constitute academic misconduct and are dealt with under the Student Conduct Regulations."
+    },
+    {
+      "id": "AR-11.3",
+      "document": "AR",
+      "clause": "11.3",
+      "title": "Resits",
+      "effective_from": "2019-01-01",
+      "text": "A student who fails a module may attempt one resit of the failed assessment. The resit mark is capped at 40%."
+    },
+    {
+      "id": "AR-13.1",
+      "document": "AR",
+      "clause": "13.1",
+      "title": "Enrolment load",
+      "effective_from": "2019-01-01",
+      "text": "A full-time student may enrol in a maximum of 120 credits per academic year. Enrolment above this limit requires written approval from the Head of Department."
+    },
+    {
+      "id": "RG-2.5",
+      "document": "RG",
+      "clause": "2.5",
+      "title": "Supervision",
+      "effective_from": "2020-01-01",
+      "text": "Research students must meet their supervisory panel at least once every month and submit a written progress report every six months."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "register": "Sample Amendments Register",
+  "note": "SAMPLE — each item replaces the text of a base clause from its effective date. The base text is kept so claims that repeat a superseded rule can be marked FALSE.",
+  "amendments": [
+    {
+      "id": "AMD-1",
+      "register": "Amendments Register, item 1 (2022)",
+      "clause_ref": "AR-4.2",
+      "effective_from": "2022-08-01",
+      "text": "Work submitted after the published deadline is subject to a penalty of 10% of the total available mark per working day, up to a maximum of 50%. Work submitted more than three working days late will receive a mark of zero."
+    },
+    {
+      "id": "AMD-2",
+      "register": "Amendments Register, item 2 (2023)",
+      "clause_ref": "AA-3.4",
+      "effective_from": "2023-01-01",
+      "text": "Applications for special consideration must be submitted within five working days of the affected assessment and must be supported by documentary evidence."
+    },
+    {
+      "id": "AMD-3",
+      "register": "Amendments Register, item 3 (2024)",
+      "clause_ref": "AR-13.1",
+      "effective_from": "2024-02-01",
+      "text": "A full-time student may enrol in a maximum of 150 credits per academic year. Enrolment above this limit requires written approval from the Head of Department."
+    }
+  ]
+}
