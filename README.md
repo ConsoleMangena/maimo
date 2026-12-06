@@ -6,6 +6,9 @@ each one **TRUE** or **FALSE**, quoting the clause that proves it.
 Verdicts come from a rule-based matcher, not from an AI model: free, instant, and the same
 answer every time. CAIMEX AI is optional and only *reviews* the verdicts.
 
+The app ships with the real Stage 1 pack: Mopane University's **14 policies, 182 clauses and the
+2026 Amendments Register**, plus the 20 labelled practice answers used to score it.
+
 ## Start it
 
 **Double-click `start.cmd`.** It checks Node.js, installs the packages the first time,
@@ -20,7 +23,7 @@ For development:
 ```bash
 npm install
 npm run dev                  # http://localhost:5173
-npm test                     # engine, parser and corpus checks
+npm test                     # engine + 84 labelled claims, parser and corpus checks
 npm run build && npm start   # production on http://localhost:8787
 npm start                    # server only, after a build
 ```
@@ -50,25 +53,40 @@ stopwords removed and lightly stemmed (`policies` → `policy`, `days` → `day`
 more than common ones (IDF). The score is a cosine over those weights, plus a small bonus for
 shared two-word phrases, capped at 0.15. (`scoreDoc()` in `src/lib/engine.js`.)
 
-**4. Two guards stop confident nonsense.**
+**4. Three guards stop confident nonsense.**
 
-- The score must reach `MIN_SUPPORT` (0.2), or nothing in the set is on topic.
-- The winning clause must share at least one of the claim's three most distinctive words. A
-  shared number alone — "20 items" against "20 working days" — can never carry a verdict.
+- The score must reach `MIN_SUPPORT` (0.18), or nothing in the set is on topic.
+- The winning clause must share at least one of the claim's most distinctive words. A shared
+  number alone — "20 items" against "20 working days" — can never carry a verdict.
+- `COVERAGE_MIN` (0.38) of the claim's distinctive wording must actually appear in the clause.
+  This is what catches invented extras: *"the clinic offers free contraceptive services at
+  weekends"* matches the clinic clause, but the clause never says it.
 
 **5. Amendments are tested before the verdict.** If the best *superseded* version scores 0.04
 higher than the best *operative* one, the claim is repeating a replaced rule: **FALSE**, with
 the current text quoted. When both versions are the same clause the reason is specific — *the
-claim says 5%; clause 4.2 says 10%* — instead of a vague mention of the register.
+claim says 12 characters; clause 9.4 says 14 characters* — instead of a vague mention of the
+register.
 
-**6. The governing sentence is compared with the claim.** The clause is searched for the one
-sentence closest to the claim, then four contradictions are tested in order:
+**6. A cited section is verified.** Claims often end with "(Section 2.8)". That number is part
+of the claim: if the wording matches another clause by 0.06 more, the verdict is **FALSE** with
+*"Section 2.8 does not say this; the rule is in clause 2.11"*. Right rule under the wrong number
+is an error, and the checker says so.
+
+**7. The governing sentence is compared with the claim.** The clause is searched for the one
+sentence closest to the claim, then these contradictions are tested in order:
 
 | Test | A FALSE claim looks like |
 | --- | --- |
 | Negation | clause forbids it, claim allows it — or the reverse |
 | Exemption | claim says "limits do not apply", clause applies a limit |
-| Numbers | same unit, different value: `5%` vs `10%`, `3` vs `5 working days`, `120` vs `150 credits` |
+| Named body | claim says the Finance Committee decides, clause says the Bursar |
+| Narrowing | claim says "only for damage they cause", clause charges for all damage |
+| Percent, credits, words | `50%` vs `60%`, `120` vs `150 credits` |
+| Time | `7 days` vs `48 hours`, `90 minutes` vs `the first hour` |
+| Money | `USD 300` vs `USD 150`, `USD 0.20` vs `USD 0.50` |
+| Clock and dates | `18:00` vs `17:00`, `15 January` vs `1 November` |
+| Distance | `200 km` against the clause's own threshold |
 | Modal force | claim says "must", clause says "may" — or the reverse |
 
 If none fires, the claim is **TRUE** and that sentence is quoted. Confidence is read off the
@@ -76,6 +94,48 @@ score: high at 0.45 and above, medium from 0.28, low below.
 
 **When nothing matches**, the verdict is **FALSE** with *no support* and the nearest clause
 shown as context — never a made-up citation.
+
+## The data pack
+
+`data/Hallucination-Hunt/Stage1-Tertiary-Hallucination-Hunt/` holds the competition pack, unchanged:
+
+```text
+mopane_university_policies_2026.pdf   the same policies as one document
+policies_text/                        14 policies as markdown + the Amendments Register
+practice_items.jsonl                  20 answers with their claims, plus the question
+practice_labels.csv                   each claim: supported / unsupported, the clause, the error type
+```
+
+The app does not read those files at runtime — it reads `data/policies.json` and
+`data/amendments.json`, generated from them:
+
+```bash
+node scripts/ingest.mjs      # 14 documents, 182 clauses, 12 amendments
+node scripts/eval.mjs        # score against the 84 labelled claims
+```
+
+`ingest.mjs` turns each numbered section (`## 2.5 …`) and bold statement (`**2.5** …`) into a
+clause, then applies every register item to the clause it names: A2 replaces "50%" with "60%" in
+2.4, A7 replaces "12" with "14" in 9.4, and so on. The amended wording becomes the operative
+version, exactly as the register requires.
+
+### How well it does
+
+`node scripts/eval.mjs` on the 84 labelled claims:
+
+| Bucket | Right | Share |
+| --- | --- | --- |
+| supported | 49/49 | 100% |
+| invented | 7/7 | 100% |
+| misattributed | 6/6 | 100% |
+| superseded | 4/4 | 100% |
+| wrong_value | 17/18 | 94% |
+| **all** | **83/84** | **99%** |
+
+The one miss is *"ZiG payments are converted … on the first day of the semester"*: the clause
+says *"on the date the payment is received"*, which differs in meaning but shares every word, and
+nothing in the number, date or negation checks can see it. `npm test` fails if the score drops
+below 95%.
 
 ## Where your data lives
 
@@ -247,8 +307,8 @@ or click to choose them.
 Clauses that an amendment overrides show an **amended** badge, and the edit form says so —
 otherwise you would edit text the checker never uses.
 
-Changes apply on the next check and survive a reload. *Back to sample policies* resets to the
-demo set.
+Changes apply on the next check and survive a reload. *Back to the Mopane pack* resets to the
+bundled policies.
 
 ## Deploy on cPanel (`maimo.eineva.co.zw`)
 
@@ -349,16 +409,19 @@ changed) and `npm run build` (or upload the new `dist/`), then **Restart** in **
 
 ## Tuning
 
-The thresholds live in `src/lib/engine.js`: `MIN_SUPPORT` (how close a clause must be) and
-`AMENDMENT_MARGIN` (how much an older rule must win by to be flagged). They are tuned on the
-sample corpus. Load your 20 labelled answers, add them to `scripts/test-engine.mjs`, and adjust
-if faithful paraphrases come back FALSE.
+The thresholds live in `src/lib/engine.js`: `MIN_SUPPORT` (how close a clause must be),
+`AMENDMENT_MARGIN` (how much an older rule must win by), `MISATTRIBUTED_MARGIN` (how much a
+different clause must win before a citation counts as wrong) and `COVERAGE_MIN` (how much of the
+claim the clause must carry). They are tuned against the labelled pack: run
+`node scripts/eval.mjs`, change one number, run it again. The misses are printed with the clause
+they picked, so a regression is visible immediately.
 
 ## Files
 
 ```text
-data/              sample policies + register (replace or upload your own)
-scripts/           ingest.mjs (text → corpus), test-engine / test-parse / test-corpus
+data/              Mopane pack (policies_text, practice items, labels) + generated corpus JSON
+scripts/           ingest.mjs (pack → corpus JSON), eval.mjs (score the pack), tests
+scripts/lib/       labels.mjs, the reader shared by eval and the engine test
 src/checker/       Checker, ClaimCard, PolicyUploader, PolicyManager, AgentSettings, AiReview
 src/lib/           engine, text, parse, pdfText, corpus, storage, samples, caimex, settings
 server.mjs         production: built app + API proxy

@@ -1,75 +1,1533 @@
 {
-  "institution": "Sample University",
-  "note": "SAMPLE POLICY SET — replace with the 14 policies you were given. Same schema, produced by scripts/ingest.mjs or edited by hand.",
+  "institution": "Mopane University",
   "documents": [
-    { "id": "AR", "title": "Academic Regulations", "version": "2019" },
-    { "id": "AA", "title": "Assessment and Appeals Policy", "version": "2018" },
-    { "id": "RG", "title": "Research Degrees Handbook", "version": "2020" }
+    {
+      "id": "ADM",
+      "title": "Admissions and Registration Policy",
+      "version": "2026"
+    },
+    {
+      "id": "FEE",
+      "title": "Tuition Fees and Payments Policy",
+      "version": "2026"
+    },
+    {
+      "id": "ASM",
+      "title": "Assessment and Examinations Policy",
+      "version": "2026"
+    },
+    {
+      "id": "APL",
+      "title": "Academic Appeals Policy",
+      "version": "2026"
+    },
+    {
+      "id": "INT",
+      "title": "Academic Integrity Policy",
+      "version": "2026"
+    },
+    {
+      "id": "DEF",
+      "title": "Deferment and Leave of Absence Policy",
+      "version": "2026"
+    },
+    {
+      "id": "ACC",
+      "title": "Student Accommodation Policy",
+      "version": "2026"
+    },
+    {
+      "id": "LIB",
+      "title": "Library Services Policy",
+      "version": "2026"
+    },
+    {
+      "id": "ICT",
+      "title": "ICT Acceptable Use Policy",
+      "version": "2026"
+    },
+    {
+      "id": "DPP",
+      "title": "Data Protection and Privacy Policy",
+      "version": "2026"
+    },
+    {
+      "id": "DIS",
+      "title": "Student Conduct and Discipline Policy",
+      "version": "2026"
+    },
+    {
+      "id": "BUR",
+      "title": "Bursaries and Financial Aid Policy",
+      "version": "2026"
+    },
+    {
+      "id": "HSW",
+      "title": "Health, Safety and Wellbeing Policy",
+      "version": "2026"
+    },
+    {
+      "id": "ETH",
+      "title": "Research Ethics Policy",
+      "version": "2026"
+    }
   ],
   "clauses": [
     {
-      "id": "AR-4.2",
-      "document": "AR",
-      "clause": "4.2",
-      "title": "Late submission",
-      "effective_from": "2019-01-01",
-      "text": "Work submitted after the published deadline is subject to a penalty of 5% of the total available mark per working day, up to a maximum of 20%. Work submitted more than five working days late will receive a mark of zero."
+      "id": "ADM-1.1",
+      "document": "ADM",
+      "clause": "1.1",
+      "title": "Purpose",
+      "text": "This policy sets out how applicants are admitted to Mopane University and how students register for each semester. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AR-6.1",
-      "document": "AR",
-      "clause": "6.1",
-      "title": "Word limits",
-      "effective_from": "2019-01-01",
-      "text": "Assessed essays must not exceed the published word limit. A penalty of 10% of the awarded mark applies for every 500 words over the limit. Reference lists and appendices are excluded from the word count."
+      "id": "ADM-1.2",
+      "document": "ADM",
+      "clause": "1.2",
+      "title": "Scope",
+      "text": "This policy applies to all applicants and registered students on undergraduate and postgraduate taught programmes. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AA-3.4",
-      "document": "AA",
-      "clause": "3.4",
-      "title": "Special consideration",
-      "effective_from": "2018-09-01",
-      "text": "Applications for special consideration must be submitted within three working days of the affected assessment and must be supported by documentary evidence."
+      "id": "ADM-1.3",
+      "document": "ADM",
+      "clause": "1.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AA-7.2",
-      "document": "AA",
-      "clause": "7.2",
-      "title": "Appeals",
-      "effective_from": "2018-09-01",
-      "text": "A student may appeal an assessment outcome within 20 working days of the publication of results. An appeal must identify the ground of appeal and be lodged with the Examinations Office."
+      "id": "ADM-1.4",
+      "document": "ADM",
+      "clause": "1.4",
+      "title": "",
+      "text": "Applications for the January intake close on 30 September.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AA-9.1",
-      "document": "AA",
-      "clause": "9.1",
-      "title": "Academic integrity",
-      "effective_from": "2018-09-01",
-      "text": "Plagiarism, collusion and the reuse of previously submitted work constitute academic misconduct and are dealt with under the Student Conduct Regulations."
+      "id": "ADM-1.5",
+      "document": "ADM",
+      "clause": "1.5",
+      "title": "",
+      "text": "An offer of a place lapses if the applicant does not accept it within 21 days of the date of the offer letter.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AR-11.3",
-      "document": "AR",
-      "clause": "11.3",
-      "title": "Resits",
-      "effective_from": "2019-01-01",
-      "text": "A student who fails a module may attempt one resit of the failed assessment. The resit mark is capped at 40%."
+      "id": "ADM-1.6",
+      "document": "ADM",
+      "clause": "1.6",
+      "title": "",
+      "text": "Registration for each semester must be completed no later than two weeks after the official start of lectures.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "AR-13.1",
-      "document": "AR",
-      "clause": "13.1",
-      "title": "Enrolment load",
-      "effective_from": "2019-01-01",
-      "text": "A full-time student may enrol in a maximum of 120 credits per academic year. Enrolment above this limit requires written approval from the Head of Department."
+      "id": "ADM-1.7",
+      "document": "ADM",
+      "clause": "1.7",
+      "title": "",
+      "text": "Late registration attracts a non-refundable penalty of USD 25.",
+      "effective_from": "2025-10-14"
     },
     {
-      "id": "RG-2.5",
-      "document": "RG",
+      "id": "ADM-1.8",
+      "document": "ADM",
+      "clause": "1.8",
+      "title": "",
+      "text": "Applicants must hold a minimum of two passes at Advanced Level, or an approved equivalent, for undergraduate entry.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ADM-1.9",
+      "document": "ADM",
+      "clause": "1.9",
+      "title": "",
+      "text": "Mature-entry applicants must be at least 25 years of age on 1 January of the year of entry.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ADM-1.10",
+      "document": "ADM",
+      "clause": "1.10",
+      "title": "",
+      "text": "Requests to transfer between programmes are decided by the Dean of the receiving faculty.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ADM-1.11",
+      "document": "ADM",
+      "clause": "1.11",
+      "title": "",
+      "text": "A student who fails to register for two consecutive semesters without approved deferment is deemed to have withdrawn.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ADM-1.12",
+      "document": "ADM",
+      "clause": "1.12",
+      "title": "Responsibilities",
+      "text": "The Registrar is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ADM-1.13",
+      "document": "ADM",
+      "clause": "1.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.1",
+      "document": "FEE",
+      "clause": "2.1",
+      "title": "Purpose",
+      "text": "This policy explains when tuition fees are due, how payments are applied and when refunds are made. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.2",
+      "document": "FEE",
+      "clause": "2.2",
+      "title": "Scope",
+      "text": "This policy applies to all fee-paying students and their sponsors. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.3",
+      "document": "FEE",
+      "clause": "2.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.4",
+      "document": "FEE",
+      "clause": "2.4",
+      "title": "",
+      "text": "At least 50% of the semester tuition fee must be paid before registration is confirmed.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.5",
+      "document": "FEE",
       "clause": "2.5",
-      "title": "Supervision",
-      "effective_from": "2020-01-01",
-      "text": "Research students must meet their supervisory panel at least once every month and submit a written progress report every six months."
+      "title": "",
+      "text": "The balance of tuition fees is due by the end of week eight of the semester.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.6",
+      "document": "FEE",
+      "clause": "2.6",
+      "title": "",
+      "text": "Fees paid in ZiG are converted at the official interbank rate on the date the payment is received.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.7",
+      "document": "FEE",
+      "clause": "2.7",
+      "title": "",
+      "text": "Students owing more than USD 100 at the start of the examination period may not sit examinations.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.8",
+      "document": "FEE",
+      "clause": "2.8",
+      "title": "",
+      "text": "A student who withdraws within the first four weeks of a semester receives a refund of 75% of tuition paid.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.9",
+      "document": "FEE",
+      "clause": "2.9",
+      "title": "",
+      "text": "No tuition refund is made for withdrawal after week eight.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.10",
+      "document": "FEE",
+      "clause": "2.10",
+      "title": "",
+      "text": "Payment plans must be approved in writing by the Bursar.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.11",
+      "document": "FEE",
+      "clause": "2.11",
+      "title": "",
+      "text": "A payment plan may spread the outstanding balance over no more than three instalments.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.12",
+      "document": "FEE",
+      "clause": "2.12",
+      "title": "Responsibilities",
+      "text": "The Bursar is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "FEE-2.13",
+      "document": "FEE",
+      "clause": "2.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.1",
+      "document": "ASM",
+      "clause": "3.1",
+      "title": "Purpose",
+      "text": "This policy governs how students are assessed, how examinations are conducted and how results are published. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.2",
+      "document": "ASM",
+      "clause": "3.2",
+      "title": "Scope",
+      "text": "This policy applies to all taught modules and all examinations conducted by the University. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.3",
+      "document": "ASM",
+      "clause": "3.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.4",
+      "document": "ASM",
+      "clause": "3.4",
+      "title": "",
+      "text": "Continuous assessment contributes 40% of the final mark in each taught module, unless the module outline states otherwise.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.5",
+      "document": "ASM",
+      "clause": "3.5",
+      "title": "",
+      "text": "The pass mark for undergraduate modules is 50%.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.6",
+      "document": "ASM",
+      "clause": "3.6",
+      "title": "",
+      "text": "Candidates arriving more than 30 minutes after the start of an examination are not admitted.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.7",
+      "document": "ASM",
+      "clause": "3.7",
+      "title": "",
+      "text": "No candidate may leave the examination room during the first hour of an examination.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.8",
+      "document": "ASM",
+      "clause": "3.8",
+      "title": "",
+      "text": "Applications for special consideration on medical grounds must be submitted within five working days of the affected examination, with a medical certificate.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.9",
+      "document": "ASM",
+      "clause": "3.9",
+      "title": "",
+      "text": "A student may attempt a supplementary examination in a failed module once only.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.10",
+      "document": "ASM",
+      "clause": "3.10",
+      "title": "",
+      "text": "The maximum mark awarded for a passed supplementary examination is 50%.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.11",
+      "document": "ASM",
+      "clause": "3.11",
+      "title": "",
+      "text": "Provisional examination results are published within four weeks of the end of the examination period.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.12",
+      "document": "ASM",
+      "clause": "3.12",
+      "title": "Responsibilities",
+      "text": "The Deputy Vice-Chancellor (Academic) is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ASM-3.13",
+      "document": "ASM",
+      "clause": "3.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.1",
+      "document": "APL",
+      "clause": "4.1",
+      "title": "Purpose",
+      "text": "This policy sets out how students may appeal against academic decisions and how appeals are decided. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.2",
+      "document": "APL",
+      "clause": "4.2",
+      "title": "Scope",
+      "text": "This policy applies to appeals against final module results, progression decisions and degree classifications. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.3",
+      "document": "APL",
+      "clause": "4.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.4",
+      "document": "APL",
+      "clause": "4.4",
+      "title": "",
+      "text": "An appeal against a final result must be lodged within 10 working days of the publication of results.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.5",
+      "document": "APL",
+      "clause": "4.5",
+      "title": "",
+      "text": "Appeals must be submitted to the Faculty Appeals Officer on the prescribed form.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.6",
+      "document": "APL",
+      "clause": "4.6",
+      "title": "",
+      "text": "A remarking fee of USD 20 per script is payable.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.7",
+      "document": "APL",
+      "clause": "4.7",
+      "title": "",
+      "text": "The remarking fee is refunded if the remarked script gains five or more marks.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.8",
+      "document": "APL",
+      "clause": "4.8",
+      "title": "",
+      "text": "A remarked script may receive a lower mark than the original, and the remarked mark stands.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.9",
+      "document": "APL",
+      "clause": "4.9",
+      "title": "",
+      "text": "The Faculty Appeals Committee must issue a decision within 20 working days of receiving a complete appeal.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.10",
+      "document": "APL",
+      "clause": "4.10",
+      "title": "",
+      "text": "A student dissatisfied with the faculty decision may make a final appeal to the Senate Appeals Board.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.11",
+      "document": "APL",
+      "clause": "4.11",
+      "title": "",
+      "text": "Appeals on grounds of disagreement with academic judgement alone are not considered.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.12",
+      "document": "APL",
+      "clause": "4.12",
+      "title": "Responsibilities",
+      "text": "The Registrar is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "APL-4.13",
+      "document": "APL",
+      "clause": "4.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.1",
+      "document": "INT",
+      "clause": "5.1",
+      "title": "Purpose",
+      "text": "This policy defines academic misconduct, including plagiarism and contract cheating, and the penalties that apply. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.2",
+      "document": "INT",
+      "clause": "5.2",
+      "title": "Scope",
+      "text": "This policy applies to all assessed work submitted by students. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.3",
+      "document": "INT",
+      "clause": "5.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.4",
+      "document": "INT",
+      "clause": "5.4",
+      "title": "",
+      "text": "All written assignments above 1,000 words must be submitted through the University's similarity-checking system.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.5",
+      "document": "INT",
+      "clause": "5.5",
+      "title": "",
+      "text": "A similarity score above 25% triggers review by the module leader; the score alone does not establish misconduct.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.6",
+      "document": "INT",
+      "clause": "5.6",
+      "title": "",
+      "text": "Use of generative AI tools in assessed work is permitted only where the module outline allows it and the use is declared in an appendix.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.7",
+      "document": "INT",
+      "clause": "5.7",
+      "title": "",
+      "text": "A first proven case of minor plagiarism results in a mark of zero for the assignment and a written warning.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.8",
+      "document": "INT",
+      "clause": "5.8",
+      "title": "",
+      "text": "A second proven offence is referred to the Student Disciplinary Committee.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.9",
+      "document": "INT",
+      "clause": "5.9",
+      "title": "",
+      "text": "Contract cheating, including paying another person to complete work, is treated as a major offence.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.10",
+      "document": "INT",
+      "clause": "5.10",
+      "title": "",
+      "text": "Records of academic misconduct are retained for six years after the student leaves the University.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.11",
+      "document": "INT",
+      "clause": "5.11",
+      "title": "",
+      "text": "A student accused of misconduct must be given at least five working days' written notice of any hearing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.12",
+      "document": "INT",
+      "clause": "5.12",
+      "title": "Responsibilities",
+      "text": "The Deputy Vice-Chancellor (Academic) is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "INT-5.13",
+      "document": "INT",
+      "clause": "5.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.1",
+      "document": "DEF",
+      "clause": "6.1",
+      "title": "Purpose",
+      "text": "This policy explains how students may pause their studies and return. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.2",
+      "document": "DEF",
+      "clause": "6.2",
+      "title": "Scope",
+      "text": "This policy applies to all registered students. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.3",
+      "document": "DEF",
+      "clause": "6.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.4",
+      "document": "DEF",
+      "clause": "6.4",
+      "title": "",
+      "text": "A student may apply to defer studies for up to two academic years in total during a programme.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.5",
+      "document": "DEF",
+      "clause": "6.5",
+      "title": "",
+      "text": "Deferment applications must be submitted before the end of week six of the semester.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.6",
+      "document": "DEF",
+      "clause": "6.6",
+      "title": "",
+      "text": "Deferment on medical grounds requires a report from a registered medical practitioner dated within 30 days of the application.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.7",
+      "document": "DEF",
+      "clause": "6.7",
+      "title": "",
+      "text": "Students on approved deferment retain access to their University email account but not to teaching.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.8",
+      "document": "DEF",
+      "clause": "6.8",
+      "title": "",
+      "text": "Fees paid for a semester that is deferred before week four are carried forward in full.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.9",
+      "document": "DEF",
+      "clause": "6.9",
+      "title": "",
+      "text": "A student returning from deferment must notify the Registrar of the intended semester of return.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.10",
+      "document": "DEF",
+      "clause": "6.10",
+      "title": "",
+      "text": "Notice of return must be given at least one month before the start of that semester.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.11",
+      "document": "DEF",
+      "clause": "6.11",
+      "title": "",
+      "text": "The maximum period of registration for a four-year undergraduate degree, including deferments, is seven years.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.12",
+      "document": "DEF",
+      "clause": "6.12",
+      "title": "Responsibilities",
+      "text": "The Registrar is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DEF-6.13",
+      "document": "DEF",
+      "clause": "6.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.1",
+      "document": "ACC",
+      "clause": "7.1",
+      "title": "Purpose",
+      "text": "This policy sets out how on-campus rooms are allocated and the rules residents must follow. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.2",
+      "document": "ACC",
+      "clause": "7.2",
+      "title": "Scope",
+      "text": "This policy applies to all students living in University halls of residence. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.3",
+      "document": "ACC",
+      "clause": "7.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.4",
+      "document": "ACC",
+      "clause": "7.4",
+      "title": "",
+      "text": "Priority for on-campus accommodation is given to first-year students and students with a disability, followed by students whose home is more than 100 km from campus.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.5",
+      "document": "ACC",
+      "clause": "7.5",
+      "title": "",
+      "text": "An accommodation deposit of USD 60 is payable on acceptance of a room.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.6",
+      "document": "ACC",
+      "clause": "7.6",
+      "title": "",
+      "text": "Residents must vacate their rooms within 48 hours of their final examination of the year.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.7",
+      "document": "ACC",
+      "clause": "7.7",
+      "title": "",
+      "text": "Overnight guests are not permitted; day visitors must leave by 21:00.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.8",
+      "document": "ACC",
+      "clause": "7.8",
+      "title": "",
+      "text": "Damage to University property is charged to the resident at the full cost of repair or replacement.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.9",
+      "document": "ACC",
+      "clause": "7.9",
+      "title": "",
+      "text": "Room inspections may be carried out with 24 hours' notice, or without notice in an emergency.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.10",
+      "document": "ACC",
+      "clause": "7.10",
+      "title": "",
+      "text": "Residents who fail to pay accommodation fees within 30 days of the due date may be required to vacate.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.11",
+      "document": "ACC",
+      "clause": "7.11",
+      "title": "",
+      "text": "Cooking appliances other than kettles are prohibited in bedrooms; breaches attract a fine of USD 20.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.12",
+      "document": "ACC",
+      "clause": "7.12",
+      "title": "Responsibilities",
+      "text": "The Dean of Students is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ACC-7.13",
+      "document": "ACC",
+      "clause": "7.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.1",
+      "document": "LIB",
+      "clause": "8.1",
+      "title": "Purpose",
+      "text": "This policy sets borrowing rights, loan periods, fines and opening arrangements for the University library. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.2",
+      "document": "LIB",
+      "clause": "8.2",
+      "title": "Scope",
+      "text": "This policy applies to all registered students using library services. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.3",
+      "document": "LIB",
+      "clause": "8.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.4",
+      "document": "LIB",
+      "clause": "8.4",
+      "title": "",
+      "text": "Undergraduate students may borrow up to six items at a time.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.5",
+      "document": "LIB",
+      "clause": "8.5",
+      "title": "",
+      "text": "The standard loan period for undergraduate students is 14 days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.6",
+      "document": "LIB",
+      "clause": "8.6",
+      "title": "",
+      "text": "Short-loan items may be borrowed for four hours only.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.7",
+      "document": "LIB",
+      "clause": "8.7",
+      "title": "",
+      "text": "Overdue standard loans incur a fine of USD 0.20 per item per day.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.8",
+      "document": "LIB",
+      "clause": "8.8",
+      "title": "",
+      "text": "Borrowing rights are suspended when total fines exceed USD 5.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.9",
+      "document": "LIB",
+      "clause": "8.9",
+      "title": "",
+      "text": "An item may be renewed up to two times unless another user has reserved it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.10",
+      "document": "LIB",
+      "clause": "8.10",
+      "title": "",
+      "text": "During examination periods the main library opens until midnight.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.11",
+      "document": "LIB",
+      "clause": "8.11",
+      "title": "",
+      "text": "Lost items are charged at replacement cost plus an administration fee of USD 10.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.12",
+      "document": "LIB",
+      "clause": "8.12",
+      "title": "Responsibilities",
+      "text": "The University Librarian is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "LIB-8.13",
+      "document": "LIB",
+      "clause": "8.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.1",
+      "document": "ICT",
+      "clause": "9.1",
+      "title": "Purpose",
+      "text": "This policy sets rules for using University computers, networks, accounts and cloud services. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.2",
+      "document": "ICT",
+      "clause": "9.2",
+      "title": "Scope",
+      "text": "This policy applies to all students and staff with a University ICT account. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.3",
+      "document": "ICT",
+      "clause": "9.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.4",
+      "document": "ICT",
+      "clause": "9.4",
+      "title": "",
+      "text": "Passwords for University accounts must be at least 12 characters long.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.5",
+      "document": "ICT",
+      "clause": "9.5",
+      "title": "",
+      "text": "Passwords must be changed every 180 days for staff accounts; student passwords do not expire unless compromised.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.6",
+      "document": "ICT",
+      "clause": "9.6",
+      "title": "",
+      "text": "Each student receives a monthly campus Wi-Fi data allowance of 40 GB.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.7",
+      "document": "ICT",
+      "clause": "9.7",
+      "title": "",
+      "text": "Accounts are locked after five consecutive failed sign-in attempts.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.8",
+      "document": "ICT",
+      "clause": "9.8",
+      "title": "",
+      "text": "Suspected security incidents must be reported to the ICT Service Desk within 24 hours of discovery.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.9",
+      "document": "ICT",
+      "clause": "9.9",
+      "title": "",
+      "text": "Student accounts are deactivated 90 days after graduation or withdrawal.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.10",
+      "document": "ICT",
+      "clause": "9.10",
+      "title": "",
+      "text": "Installing unlicensed software on University computers results in suspension of computer access for 14 days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.11",
+      "document": "ICT",
+      "clause": "9.11",
+      "title": "",
+      "text": "University cloud storage provides each student with 50 GB of space.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.12",
+      "document": "ICT",
+      "clause": "9.12",
+      "title": "Responsibilities",
+      "text": "The Director of ICT is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ICT-9.13",
+      "document": "ICT",
+      "clause": "9.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.1",
+      "document": "DPP",
+      "clause": "10.1",
+      "title": "Purpose",
+      "text": "This policy explains how the University collects, keeps, shares and protects personal data. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.2",
+      "document": "DPP",
+      "clause": "10.2",
+      "title": "Scope",
+      "text": "This policy applies to all personal data held by the University about students, applicants, staff and visitors. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.3",
+      "document": "DPP",
+      "clause": "10.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.4",
+      "document": "DPP",
+      "clause": "10.4",
+      "title": "",
+      "text": "Requests by students for access to their personal data are answered within 30 days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.5",
+      "document": "DPP",
+      "clause": "10.5",
+      "title": "",
+      "text": "Personal data breaches likely to cause harm are reported to the regulator within 72 hours of discovery.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.6",
+      "document": "DPP",
+      "clause": "10.6",
+      "title": "",
+      "text": "Student academic records are kept permanently.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.7",
+      "document": "DPP",
+      "clause": "10.7",
+      "title": "",
+      "text": "Records of unsuccessful applications are deleted after one year.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.8",
+      "document": "DPP",
+      "clause": "10.8",
+      "title": "",
+      "text": "CCTV footage is retained for 31 days unless required for an investigation.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.9",
+      "document": "DPP",
+      "clause": "10.9",
+      "title": "",
+      "text": "The University's Data Protection Officer reports to the Registrar.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.10",
+      "document": "DPP",
+      "clause": "10.10",
+      "title": "",
+      "text": "Student personal data may be shared with sponsors only with the student's written consent.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.11",
+      "document": "DPP",
+      "clause": "10.11",
+      "title": "",
+      "text": "Staff must complete data protection training every two years.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.12",
+      "document": "DPP",
+      "clause": "10.12",
+      "title": "Responsibilities",
+      "text": "The Data Protection Officer is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DPP-10.13",
+      "document": "DPP",
+      "clause": "10.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.1",
+      "document": "DIS",
+      "clause": "11.1",
+      "title": "Purpose",
+      "text": "This policy sets standards of conduct and the procedure for dealing with breaches. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.2",
+      "document": "DIS",
+      "clause": "11.2",
+      "title": "Scope",
+      "text": "This policy applies to all registered students, on and off campus, when acting as members of the University. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.3",
+      "document": "DIS",
+      "clause": "11.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.4",
+      "document": "DIS",
+      "clause": "11.4",
+      "title": "",
+      "text": "Minor offences are dealt with by the Dean of Students.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.5",
+      "document": "DIS",
+      "clause": "11.5",
+      "title": "",
+      "text": "The maximum fine for a minor offence is USD 50.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.6",
+      "document": "DIS",
+      "clause": "11.6",
+      "title": "",
+      "text": "A student may be accompanied at a disciplinary hearing by one fellow student or staff member.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.7",
+      "document": "DIS",
+      "clause": "11.7",
+      "title": "",
+      "text": "The Student Disciplinary Committee may suspend a student for up to two semesters.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.8",
+      "document": "DIS",
+      "clause": "11.8",
+      "title": "",
+      "text": "Expulsion requires confirmation by the Vice-Chancellor.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.9",
+      "document": "DIS",
+      "clause": "11.9",
+      "title": "",
+      "text": "Appeals against disciplinary decisions must be lodged within ten working days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.10",
+      "document": "DIS",
+      "clause": "11.10",
+      "title": "",
+      "text": "Interim suspension pending a hearing may not exceed 21 days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.11",
+      "document": "DIS",
+      "clause": "11.11",
+      "title": "",
+      "text": "Disciplinary records for minor offences are removed from the student's file after two years.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.12",
+      "document": "DIS",
+      "clause": "11.12",
+      "title": "Responsibilities",
+      "text": "The Dean of Students is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "DIS-11.13",
+      "document": "DIS",
+      "clause": "11.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.1",
+      "document": "BUR",
+      "clause": "12.1",
+      "title": "Purpose",
+      "text": "This policy sets out who can receive bursaries and emergency grants and on what conditions. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.2",
+      "document": "BUR",
+      "clause": "12.2",
+      "title": "Scope",
+      "text": "This policy applies to all registered undergraduate students who apply for financial aid. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.3",
+      "document": "BUR",
+      "clause": "12.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.4",
+      "document": "BUR",
+      "clause": "12.4",
+      "title": "",
+      "text": "Bursary applications for the following academic year open on 1 November.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.5",
+      "document": "BUR",
+      "clause": "12.5",
+      "title": "",
+      "text": "Applicants must have a household income below USD 600 per month.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.6",
+      "document": "BUR",
+      "clause": "12.6",
+      "title": "",
+      "text": "Bursary holders must maintain an average mark of at least 55%.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.7",
+      "document": "BUR",
+      "clause": "12.7",
+      "title": "",
+      "text": "A bursary covers up to 70% of tuition fees.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.8",
+      "document": "BUR",
+      "clause": "12.8",
+      "title": "",
+      "text": "Emergency grants of up to USD 150 may be awarded once per academic year.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.9",
+      "document": "BUR",
+      "clause": "12.9",
+      "title": "",
+      "text": "Emergency grant decisions are made within five working days of a complete application.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.10",
+      "document": "BUR",
+      "clause": "12.10",
+      "title": "",
+      "text": "Bursaries are awarded by the Financial Aid Committee.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.11",
+      "document": "BUR",
+      "clause": "12.11",
+      "title": "",
+      "text": "A student who provides false information in a bursary application must repay the award and is referred to the Student Disciplinary Committee.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.12",
+      "document": "BUR",
+      "clause": "12.12",
+      "title": "Responsibilities",
+      "text": "The Bursar is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "BUR-12.13",
+      "document": "BUR",
+      "clause": "12.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.1",
+      "document": "HSW",
+      "clause": "13.1",
+      "title": "Purpose",
+      "text": "This policy sets out how the University protects the health, safety and wellbeing of students. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.2",
+      "document": "HSW",
+      "clause": "13.2",
+      "title": "Scope",
+      "text": "This policy applies to all students on University premises and on University activities. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.3",
+      "document": "HSW",
+      "clause": "13.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.4",
+      "document": "HSW",
+      "clause": "13.4",
+      "title": "",
+      "text": "Students who are unwell may self-certify absence for up to three consecutive days.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.5",
+      "document": "HSW",
+      "clause": "13.5",
+      "title": "",
+      "text": "Counselling sessions are free and limited to six sessions per semester, with further sessions by referral.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.6",
+      "document": "HSW",
+      "clause": "13.6",
+      "title": "",
+      "text": "The campus clinic is open from 08:00 to 17:00 on weekdays.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.7",
+      "document": "HSW",
+      "clause": "13.7",
+      "title": "",
+      "text": "Fire evacuation drills are held in every residence at least once per semester.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.8",
+      "document": "HSW",
+      "clause": "13.8",
+      "title": "",
+      "text": "Laboratory users must complete safety induction before their first practical session.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.9",
+      "document": "HSW",
+      "clause": "13.9",
+      "title": "",
+      "text": "Accidents resulting in injury must be reported to the Health and Safety Office within 24 hours.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.10",
+      "document": "HSW",
+      "clause": "13.10",
+      "title": "",
+      "text": "Students with a disability may request reasonable adjustments through the Disability Support Unit.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.11",
+      "document": "HSW",
+      "clause": "13.11",
+      "title": "",
+      "text": "Requests for examination adjustments must be made at least four weeks before the examination period.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.12",
+      "document": "HSW",
+      "clause": "13.12",
+      "title": "Responsibilities",
+      "text": "The Director of Health and Safety is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "HSW-13.13",
+      "document": "HSW",
+      "clause": "13.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.1",
+      "document": "ETH",
+      "clause": "14.1",
+      "title": "Purpose",
+      "text": "This policy ensures that research by staff and students meets ethical standards. It should be read together with the Amendments Register, which records changes approved since this policy was issued.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.2",
+      "document": "ETH",
+      "clause": "14.2",
+      "title": "Scope",
+      "text": "This policy applies to all research conducted by University staff and students, including undergraduate projects. Where this policy conflicts with a programme regulation, this policy prevails unless Senate has approved an exception in writing.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.3",
+      "document": "ETH",
+      "clause": "14.3",
+      "title": "Definitions",
+      "text": "Working day means Monday to Friday, excluding public holidays and the period when the University is officially closed. Semester means one of the two teaching periods in the academic year, each including teaching weeks and an examination period. Student means a person registered on a programme of study at the University. Senate means the University's highest academic decision-making body. Module outline means the document issued at the start of each module that sets out its content, assessment and rules. Sponsor means an organisation or person who pays fees on behalf of a student.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.4",
+      "document": "ETH",
+      "clause": "14.4",
+      "title": "",
+      "text": "Research involving human participants requires approval from the Research Ethics Committee before data collection begins.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.5",
+      "document": "ETH",
+      "clause": "14.5",
+      "title": "",
+      "text": "The Research Ethics Committee meets monthly.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.6",
+      "document": "ETH",
+      "clause": "14.6",
+      "title": "",
+      "text": "Complete applications must be received at least ten working days before the meeting at which they are to be considered.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.7",
+      "document": "ETH",
+      "clause": "14.7",
+      "title": "",
+      "text": "Low-risk undergraduate projects may be approved by the departmental ethics reviewer.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.8",
+      "document": "ETH",
+      "clause": "14.8",
+      "title": "",
+      "text": "Research involving participants under the age of 18 requires parental or guardian consent.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.9",
+      "document": "ETH",
+      "clause": "14.9",
+      "title": "",
+      "text": "Research data must be retained for at least five years after publication.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.10",
+      "document": "ETH",
+      "clause": "14.10",
+      "title": "",
+      "text": "Ethics approval is valid for two years, after which renewal is required.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.11",
+      "document": "ETH",
+      "clause": "14.11",
+      "title": "",
+      "text": "Serious adverse events must be reported to the Committee within 48 hours.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.12",
+      "document": "ETH",
+      "clause": "14.12",
+      "title": "Responsibilities",
+      "text": "The Deputy Vice-Chancellor (Research) is responsible for the operation of this policy, for issuing guidance on it and for reporting on its use to Senate each year. Heads of Department are responsible for making sure staff and students in their departments are aware of it.",
+      "effective_from": "2025-10-14"
+    },
+    {
+      "id": "ETH-14.13",
+      "document": "ETH",
+      "clause": "14.13",
+      "title": "Review",
+      "text": "This policy is reviewed every three years, or sooner if the law changes. Proposed changes are approved by Senate and recorded in the Amendments Register.",
+      "effective_from": "2025-10-14"
     }
   ]
 }

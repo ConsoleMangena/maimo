@@ -12,24 +12,67 @@ const STOPWORDS = new Set(
 
 const WORD_NUMBERS = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
-  ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40,
-  fifty: 50, sixty: 60, hundred: 100,
+  ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, hundred: 100,
 };
 
 const NEGATIONS = new Set([
-  'not', 'no', 'never', 'cannot', 'none', 'nor', 'neither',
+  'not', 'no', 'never', 'cannot', 'none', 'nor', 'neither', 'bar', 'prevent',
+  'deny', 'exclude', 'refuse', 'block',
   'prohibited', 'forbidden', 'disallowed', 'illegal', 'banned',
 ]);
+
+// "no more than three" limits a rule, it does not negate it.
+const NEGATION_PHRASES = [
+  /no more than/g, /no less than/g, /no fewer than/g, /no later than/g,
+  /no earlier than/g, /no longer than/g, /no other than/g, /none other than/g,
+  /no one else/g, /no one/g,
+];
+
+// Same word, different ending: "withdraws" / "withdrawing", "owe" / "owing".
+const ALIASES = new Map(
+  Object.entries({
+    examination: 'exam', examinations: 'exam', exams: 'exam', exam: 'exam',
+    owe: 'owe', owes: 'owe', owing: 'owe', owed: 'owe',
+    withdraw: 'withdraw', withdraws: 'withdraw', withdrawing: 'withdraw', withdrawal: 'withdraw',
+    barred: 'bar', bans: 'ban', banned: 'ban',
+    instalment: 'instalment', instalments: 'instalment', installment: 'instalment', installments: 'instalment',
+    refund: 'refund', refunds: 'refund', refunded: 'refund',
+    approve: 'approve', approves: 'approve', approval: 'approve', approved: 'approve',
+    pay: 'pay', pays: 'pay', paid: 'pay', payment: 'pay', payments: 'pay', payable: 'pay',
+    renew: 'renew', renews: 'renew', renewed: 'renew', renewal: 'renew',
+    accuse: 'accuse', accused: 'accuse', accusation: 'accuse',
+    attend: 'attend', attends: 'attend', attendance: 'attend', attending: 'attend',
+    accommodate: 'accommodate', accommodation: 'accommodate', accommodated: 'accommodate',
+    register: 'register', registration: 'register', registered: 'register',
+    appeal: 'appeal', appeals: 'appeal', appealed: 'appeal', appealing: 'appeal',
+    apply: 'apply', applies: 'apply', application: 'apply', applications: 'apply',
+    supervise: 'supervise', supervisor: 'supervise', supervision: 'supervise',
+    investigate: 'investigate', investigation: 'investigate', investigations: 'investigate',
+  }),
+);
 
 const UNITS = [
   [/^(%|percent|per ?cent)$/, 'percent'],
   [/^(working days?|days?)$/, 'day'],
+  [/^hours?$/, 'hour'],
+  [/^minutes?$/, 'minute'],
   [/^weeks?$/, 'week'],
   [/^months?$/, 'month'],
   [/^years?$/, 'year'],
   [/^credits?$/, 'credit'],
   [/^words?$/, 'word'],
   [/^marks?$/, 'mark'],
+  [/^characters?$/, 'character'],
+  [/^sessions?$/, 'session'],
+  [/^(instalments?|installments?)$/, 'instalment'],
+  [/^pages?$/, 'page'],
+  [/^(km|kms|kilometres?|kilometers?)$/, 'km'],
+];
+
+const MONTHS = [
+  'january', 'february', 'march', 'april', 'may', 'june',
+  'july', 'august', 'september', 'october', 'november', 'december',
 ];
 
 export function normalize(text = '') {
@@ -53,6 +96,7 @@ export function tokenize(text = '') {
     .split(/[^a-z0-9%]+/)
     .filter(Boolean)
     .map(stem)
+    .map((token) => ALIASES.get(token) ?? token)
     .filter((token) => token.length > 0 && !STOPWORDS.has(token));
 }
 
@@ -66,7 +110,15 @@ export function isNegated(tokens) {
   return tokens.some((token) => NEGATIONS.has(token));
 }
 
-const KNOWN_UNIT_WORD = /^(percent|working|days?|weeks?|months?|years?|credits?|words?|marks?)$/;
+/** Negation of the rule itself, ignoring limits such as "no more than". */
+export function isNegatedText(text = '') {
+  let prepared = String(text).toLowerCase();
+  for (const phrase of NEGATION_PHRASES) prepared = prepared.replace(phrase, ' ');
+  return isNegated(tokenize(prepared));
+}
+
+const KNOWN_UNIT_WORD =
+  /^(percent|working|days?|hours?|minutes?|weeks?|months?|years?|credits?|words?|marks?|characters?|sessions?|instalments?|installments?|pages?|kms?|kilometres?|kilometers?)$/;
 
 function unitOf(raw) {
   const cleaned = raw.replace(/\s+/g, ' ').trim();
@@ -74,46 +126,94 @@ function unitOf(raw) {
   return cleaned;
 }
 
-function withWordNumbers(text) {
-  return normalize(text).replace(
-    /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred)\b/g,
-    (word) => String(WORD_NUMBERS[word]),
-  );
+/** Number words -> digits, without touching punctuation ("08:00" must survive). */
+function expandNumbers(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(
+      /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty|forty|fifty|sixty|hundred)\b/g,
+      (word) => String(WORD_NUMBERS[word]),
+    )
+    .replace(/\s+/g, ' ');
 }
 
-/** Numeric claims with their unit: 5%, 10 working days, 120 credits… */
+/**
+ * Every comparable value in the text: 5%, three consecutive days, USD 150,
+ * 17:00, 1 November, 120 credits, 200 km, the first hour…
+ */
 export function measuresIn(text = '') {
-  const prepared = withWordNumbers(text);
+  const prepared = expandNumbers(text);
   const out = [];
+  const push = (value, unit, start, end) => out.push({ value, unit, start, end });
+  const overlaps = (start) => out.some((measure) => start >= measure.start && start < measure.end);
 
-  // Known units first, so "20 working days" is a duration, not a count of "working".
-  const known = /(\d+(?:\.\d+)?)\s*(%|percent|per cent|working days?|days?|weeks?|months?|years?|credits?|words?|marks?)/g;
-  let match = known.exec(prepared);
+  // Money first: "USD 150" must not also read as a count of 150 somethings.
+  const money = /\b(?:usd|us\$|\$)\s?(\d[\d,]*(?:\.\d+)?)/gi;
+  let match = money.exec(prepared);
   while (match) {
-    out.push({
-      value: Number(match[1]),
-      unit: unitOf(match[2]),
-      start: match.index,
-      end: match.index + match[0].length,
-    });
+    push(Number(match[1].replace(/,/g, '')), 'usd', match.index, match.index + match[0].length);
+    match = money.exec(prepared);
+  }
+
+  // Clock times: 08:00 to 17:00
+  const clock = /\b(\d{1,2}):(\d{2})\b/g;
+  match = clock.exec(prepared);
+  while (match) {
+    push(Number(match[1]) * 60 + Number(match[2]), 'clock', match.index, match.index + match[0].length);
+    match = clock.exec(prepared);
+  }
+
+  // Calendar days: 1 November
+  const date = new RegExp(`\\b(\\d{1,2})\\s+(${MONTHS.join('|')})\\b`, 'gi');
+  match = date.exec(prepared);
+  while (match) {
+    const month = MONTHS.indexOf(match[2].toLowerCase()) + 1;
+    push(month * 100 + Number(match[1]), 'date', match.index, match.index + match[0].length);
+    match = date.exec(prepared);
+  }
+
+  // Numbers with a known unit, allowing a word or two between the two
+  // ("three consecutive days", "at least five working days").
+  const known =
+    /(\d+(?:\.\d+)?)\s+(?:[a-z]+\s+){0,2}(%|percent|per cent|working days?|days?|hours?|minutes?|weeks?|months?|years?|credits?|words?|marks?|characters?|sessions?|instalments?|installments?|pages?|kms?|kilometres?|kilometers?)\b/g;
+  match = known.exec(prepared);
+  while (match) {
+    if (!overlaps(match.index)) {
+      push(Number(match[1]), unitOf(match[2]), match.index, match.index + match[0].length);
+    }
     match = known.exec(prepared);
   }
 
+  // "the first hour" is one hour, even with no digit in sight.
+  const ordinal = /\b(?:the\s+)?(?:first|one)\s+(hour|day|week|month|year)\b/g;
+  match = ordinal.exec(prepared);
+  while (match) {
+    if (!overlaps(match.index)) {
+      push(1, unitOf(match[1]), match.index, match.index + match[0].length);
+    }
+    match = ordinal.exec(prepared);
+  }
+
   // Anything else ("12 items", "3 attempts") compares on its own noun.
-  const generic = /(\d+(?:\.\d+)?)\s+([a-z]{2,})/g;
+  const generic = /(\d+(?:\.\d+)?)\s+([a-z]{3,})/g;
   match = generic.exec(prepared);
   while (match) {
     const start = match.index;
-    const end = start + match[0].length;
     const word = match[2];
-    const overlaps = out.some((measure) => start >= measure.start && start < measure.end);
-    if (!overlaps && !KNOWN_UNIT_WORD.test(word)) {
-      out.push({ value: Number(match[1]), unit: `count:${stem(word)}`, start, end });
+    if (
+      !overlaps(start) &&
+      !STOPWORDS.has(word) &&
+      !KNOWN_UNIT_WORD.test(word) &&
+      !MONTHS.includes(word)
+    ) {
+      push(Number(match[1]), `count:${stem(word)}`, start, start + match[0].length);
     }
     match = generic.exec(prepared);
   }
 
-  return out;
+  return out.sort((a, b) => a.start - b.start);
 }
 
 /**
@@ -130,8 +230,45 @@ export function sentencesOf(text = '') {
 
 export function formatMeasure({ value, unit }) {
   if (unit === 'percent') return `${value}%`;
+  if (unit === 'usd') return `USD ${value}`;
+  if (unit === 'clock') {
+    const hours = Math.floor(value / 60);
+    const minutes = value % 60;
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+  }
+  if (unit === 'date') {
+    const month = Math.floor(value / 100);
+    const name = MONTHS[month - 1] ?? '';
+    return `${value % 100} ${name.charAt(0).toUpperCase()}${name.slice(1)}`.trim();
+  }
   const noun = unit.startsWith('count:') ? unit.slice('count:'.length) : unit;
   return `${value} ${noun}${value === 1 ? '' : 's'}`;
+}
+
+/** "… (Section 2.8)" -> the claim without the citation, plus the numbers it cites. */
+export function extractCitations(text = '') {
+  const refs = [];
+  const numbers = (body) => {
+    for (const hit of body.matchAll(/\d+(?:\.\d+)+/g)) refs.push(hit[0]);
+  };
+
+  let out = String(text).replace(
+    /\(\s*(?:see\s+)?(?:sections?|clauses?|sect\.)\s+([^)]*)\)/gi,
+    (whole, body) => {
+      numbers(body);
+      return '';
+    },
+  );
+
+  out = out.replace(/\b(?:sections?|clauses?|sect\.)\s+(\d+(?:\.\d+)+)/gi, (whole, number) => {
+    refs.push(number);
+    return '';
+  });
+
+  return {
+    text: out.replace(/\s+([.,;:])/g, '$1').replace(/\s+/g, ' ').trim(),
+    refs,
+  };
 }
 
 export function splitClaims(answer = '') {

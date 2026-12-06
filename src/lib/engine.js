@@ -5,13 +5,16 @@
 // hard part is amendments: every clause keeps its versions, and a claim that
 // matches a superseded version is FALSE with the operative clause quoted.
 import {
-  tokenize, bigrams, splitClaims, sentencesOf, measuresIn, formatMeasure, isNegated, normalize,
+  tokenize, bigrams, splitClaims, sentencesOf, measuresIn, formatMeasure,
+  isNegatedText, extractCitations, normalize,
 } from './text.js';
 
-const MIN_SUPPORT = 0.2; // below this nothing in the policy set is on topic
+const MIN_SUPPORT = 0.18; // below this nothing in the policy set is on topic
 const AMENDMENT_MARGIN = 0.04; // superseded version wins by this much => old rule repeated
-const STRONG_MODAL = new Set(['must', 'shall', 'required', 'require', 'compulsory', 'mandatory']);
-const PERMISSIVE_MODAL = new Set(['may', 'can', 'optional', 'permitted', 'entitled', 'allowed']);
+const MISATTRIBUTED_MARGIN = 0.06; // the rule sits in another clause than the one cited
+const COVERAGE_MIN = 0.38; // share of the claim's distinctive words the clause must carry
+const STRONG_MODAL = new Set(['must', 'required', 'require', 'compulsory', 'mandatory']);
+const PERMISSIVE_MODAL = new Set(['may', 'optional', 'permitted', 'allowed']);
 const QUOTE_LIMIT = 320;
 // A shared digit ("20 items" vs "20 working days") is not evidence. The match
 // needs this much IDF mass from words before a clause may carry a verdict.
@@ -19,6 +22,23 @@ const MIN_CONTENT_SHARED = 1;
 const isNumericToken = (token) => /^\d/.test(token);
 const EXEMPTION =
   /\b(do not apply|does not apply|not applicable|no limit|no maximum|no minimum|no penalty|no restriction|not required|not necessary|exempt|waived|uncapped|unlimited)\b/;
+
+// Roles and named bodies: "the Bursar" against "the Finance Committee".
+const ROLE =
+  /\b(?:Bursar|Registrar|Senate|Council|Committee|Board|Unit|Dean|Officer|Director|Manager|Librarian)\b/g;
+
+function entitiesIn(text) {
+  const found = new Set();
+  const source = String(text);
+  for (const hit of source.matchAll(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\b/g)) {
+    found.add(hit[1].toLowerCase());
+  }
+  for (const hit of source.matchAll(ROLE)) found.add(hit[0].toLowerCase());
+  return found;
+}
+
+// Hours in a unit, so "seven days" can be compared with "48 hours".
+const TIME_HOURS = { minute: 1 / 60, hour: 1, day: 24, week: 168 };
 
 function buildCorpus(policies = {}, amendments = {}) {
   const documents = new Map((policies.documents ?? []).map((doc) => [doc.id, doc]));
@@ -86,6 +106,16 @@ function trimQuote(text = '') {
   return clean.length > QUOTE_LIMIT ? `${clean.slice(0, QUOTE_LIMIT - 1).trimEnd()}…` : clean;
 }
 
+/** Compare two measures, allowing minutes/hours/days/weeks to talk to each other. */
+function sameMeasureKind(a, b) {
+  if (a.unit === b.unit) return true;
+  return Boolean(TIME_HOURS[a.unit] && TIME_HOURS[b.unit]);
+}
+
+function measureValue(measure) {
+  return TIME_HOURS[measure.unit] ? measure.value * TIME_HOURS[measure.unit] : measure.value;
+}
+
 export function createChecker(policies, amendments) {
   const corpus = buildCorpus(policies, amendments);
 
@@ -122,7 +152,7 @@ export function createChecker(policies, amendments) {
       const weight = idf(token);
       docNorm += weight * weight;
     }
-    if (!claimNorm || !docNorm) return { score: 0, contentShared: 0, topHits: 0 };
+    if (!claimNorm || !docNorm) return { score: 0, contentShared: 0, topHits: 0, coverage: 0 };
     for (const token of claimSet) {
       if (!doc.set.has(token)) continue;
       shared += idf(token) ** 2;
@@ -134,7 +164,18 @@ export function createChecker(policies, amendments) {
     // Generic words ("student", "may") match everything; demand at least one of
     // the claim's most distinctive words before a clause may carry a verdict.
     const topHits = claimContent.filter((token) => doc.set.has(token)).length;
-    return { score: score + Math.min(0.15, hits * 0.035), contentShared, topHits };
+
+    // How much of the claim's distinctive wording the clause actually carries.
+    let weight = 0;
+    let carried = 0;
+    for (const token of claimContent) {
+      const tokenWeight = idf(token);
+      weight += tokenWeight;
+      if (doc.set.has(token)) carried += tokenWeight;
+    }
+    const coverage = weight ? carried / weight : 0;
+
+    return { score: score + Math.min(0.15, hits * 0.035), contentShared, topHits, coverage };
   }
 
   /** The sentence inside the clause that actually governs the claim. */
@@ -155,9 +196,10 @@ export function createChecker(policies, amendments) {
   }
 
   function conflict(claimText, claimTokens, sentence, entry) {
+    const clauseText = sentence?.text ?? entry.text;
     const sentenceTokens = sentence?.tokens ?? [];
-    const clauseNegated = isNegated(sentenceTokens);
-    if (isNegated(claimTokens) !== clauseNegated) {
+    const clauseNegated = isNegatedText(clauseText);
+    if (isNegatedText(claimText) !== clauseNegated) {
       return clauseNegated
         ? `Clause ${entry.clause} forbids this; the claim allows it.`
         : `Clause ${entry.clause} states this; the claim denies it.`;
@@ -166,20 +208,39 @@ export function createChecker(policies, amendments) {
     // "Word limits do not apply" negates the *rule*, not a verb inside it, so a
     // polarity match can still be a contradiction. Catch claims of exemption.
     const claimExempt = EXEMPTION.test(normalize(claimText));
-    const clauseExempt = EXEMPTION.test(normalize(`${sentence?.text ?? ''} ${entry.text}`));
+    const clauseExempt = EXEMPTION.test(normalize(`${clauseText} ${entry.text}`));
     if (claimExempt && !clauseExempt) {
       return `Clause ${entry.clause} applies a rule here; the claim says it does not.`;
     }
 
+    // A different body approves, decides or charges: that is a different rule.
+    const claimEntities = entitiesIn(claimText);
+    const clauseEntities = entitiesIn(clauseText);
+    if (
+      claimEntities.size &&
+      clauseEntities.size &&
+      ![...claimEntities].some((name) => clauseEntities.has(name))
+    ) {
+      return `Clause ${entry.clause} names ${[...clauseEntities].join(', ')}, not ${[...claimEntities].join(', ')}.`;
+    }
+
+    // "only for damage they cause" narrows a rule that the clause applies in full.
+    if (/\bonly\s+for\b/i.test(claimText) && !/\bonly\b/i.test(clauseText)) {
+      return `Clause ${entry.clause} applies this in full; the claim narrows it.`;
+    }
+
     const claimMeasures = measuresIn(claimText);
-    const sentenceMeasures = measuresIn(sentence?.text ?? entry.text);
+    const sentenceMeasures = measuresIn(clauseText);
     for (const measure of claimMeasures) {
-      const sameUnit = sentenceMeasures.filter((candidate) => candidate.unit === measure.unit);
+      const sameUnit = sentenceMeasures.filter((candidate) => sameMeasureKind(candidate, measure));
       if (!sameUnit.length) continue;
       const nearest = sameUnit.reduce((best, candidate) =>
-        Math.abs(candidate.value - measure.value) < Math.abs(best.value - measure.value) ? candidate : best,
+        Math.abs(measureValue(candidate) - measureValue(measure)) <
+        Math.abs(measureValue(best) - measureValue(measure))
+          ? candidate
+          : best,
       );
-      if (nearest.value !== measure.value) {
+      if (measureValue(nearest) !== measureValue(measure)) {
         return `The claim says ${formatMeasure(measure)}; clause ${entry.clause} says ${formatMeasure(nearest)}.`;
       }
     }
@@ -209,25 +270,43 @@ export function createChecker(policies, amendments) {
   }
 
   function judge(claim, index) {
-    const claimTokens = tokenize(claim);
+    const { text: body, refs } = extractCitations(claim);
+    const claimTokens = tokenize(body);
     const claimSet = new Set(claimTokens);
     const claimBigrams = new Set(bigrams(claimTokens));
 
     const claimContent = [...claimSet]
       .filter((token) => !isNumericToken(token))
       .sort((a, b) => idf(b) - idf(a))
-      .slice(0, 3);
+      .slice(0, 6);
 
     const scored = docs
       .map((doc) => ({ doc, ...scoreDoc(claimSet, claimBigrams, doc, claimContent) }))
       .sort((a, b) => b.score - a.score);
     const hasContent = (item) =>
       Boolean(item) && item.contentShared >= MIN_CONTENT_SHARED && item.topHits >= 1;
+    const usable = (item) =>
+      Boolean(item) &&
+      item.score >= MIN_SUPPORT &&
+      hasContent(item) &&
+      item.coverage >= COVERAGE_MIN;
+
     const bestOperative = scored.find((item) => item.doc.entry.status === 'operative') ?? null;
     const bestSuperseded = scored.find((item) => item.doc.entry.status === 'superseded') ?? null;
     const best = scored[0] ?? null;
 
-    const base = { id: `claim-${index}`, claim };
+    const base = {
+      id: `claim-${index}`,
+      claim,
+      debug: {
+        refs,
+        best: best?.doc.entry.clause ?? null,
+        bestScore: Number((best?.score ?? 0).toFixed(3)),
+        bestCoverage: Number((best?.coverage ?? 0).toFixed(2)),
+        operativeScore: Number((bestOperative?.score ?? 0).toFixed(3)),
+        operativeCoverage: Number((bestOperative?.coverage ?? 0).toFixed(2)),
+      },
+    };
 
     // 1. The claim repeats a rule the Amendments Register replaced.
     if (
@@ -245,7 +324,7 @@ export function createChecker(policies, amendments) {
         (bestOperative.doc.entry.baseId ?? bestOperative.doc.entry.id);
       if (sameClause) {
         const amendmentSentence = bestSentence(claimSet, bestOperative.doc);
-        const specific = conflict(claim, claimTokens, amendmentSentence, bestOperative.doc.entry);
+        const specific = conflict(body, claimTokens, amendmentSentence, bestOperative.doc.entry);
         if (specific) {
           return {
             ...base,
@@ -272,8 +351,53 @@ export function createChecker(policies, amendments) {
       };
     }
 
-    // 2. Nothing in the policy set is on topic.
-    if (!bestOperative || bestOperative.score < MIN_SUPPORT || !hasContent(bestOperative)) {
+    // 2. The claim names a clause. If the rule actually sits somewhere else, the
+    // citation is the error, whatever the wording looks like.
+    let chosen = bestOperative;
+    if (refs.length) {
+      const cited = refs
+        .map((number) => scored.find((item) =>
+          item.doc.entry.status === 'operative' && item.doc.entry.clause === number) ?? null)
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score)[0] ?? null;
+
+      if (cited && cited !== bestOperative && !usable(cited) && usable(bestOperative)) {
+        return {
+          ...base,
+          verdict: 'FALSE',
+          reason: `Section ${refs[0]} does not say this; the rule is in clause ${bestOperative.doc.entry.clause}.`,
+          quote: trimQuote(bestOperative.doc.entry.text),
+          reference: reference(bestOperative.doc.entry),
+          nearest: false,
+          confidence: 'high',
+          score: Number(bestOperative.score.toFixed(3)),
+        };
+      }
+
+      if (
+        cited &&
+        bestOperative &&
+        cited !== bestOperative &&
+        usable(bestOperative) &&
+        bestOperative.score - cited.score >= MISATTRIBUTED_MARGIN
+      ) {
+        return {
+          ...base,
+          verdict: 'FALSE',
+          reason: `Section ${refs[0]} does not say this; the rule is in clause ${bestOperative.doc.entry.clause}.`,
+          quote: trimQuote(bestOperative.doc.entry.text),
+          reference: reference(bestOperative.doc.entry),
+          nearest: false,
+          confidence: 'high',
+          score: Number(bestOperative.score.toFixed(3)),
+        };
+      }
+
+      if (cited) chosen = cited;
+    }
+
+    // 3. Nothing in the policy set is on topic, or the claim is mostly invented.
+    if (!usable(chosen)) {
       return {
         ...base,
         verdict: 'FALSE',
@@ -286,11 +410,11 @@ export function createChecker(policies, amendments) {
       };
     }
 
-    // 3. On topic: does the governing sentence contradict the claim?
-    const entry = bestOperative.doc.entry;
-    const sentence = bestSentence(claimSet, bestOperative.doc);
-    const problem = conflict(claim, claimTokens, sentence, entry);
-    const confidence = bestOperative.score >= 0.45 ? 'high' : bestOperative.score >= 0.28 ? 'medium' : 'low';
+    // 4. On topic: does the governing sentence contradict the claim?
+    const entry = chosen.doc.entry;
+    const sentence = bestSentence(claimSet, chosen.doc);
+    const problem = conflict(body, claimTokens, sentence, entry);
+    const confidence = chosen.score >= 0.45 ? 'high' : chosen.score >= 0.28 ? 'medium' : 'low';
 
     if (problem) {
       return {
@@ -301,7 +425,7 @@ export function createChecker(policies, amendments) {
         reference: reference(entry),
         nearest: false,
         confidence,
-        score: Number(bestOperative.score.toFixed(3)),
+        score: Number(chosen.score.toFixed(3)),
       };
     }
 
@@ -313,7 +437,7 @@ export function createChecker(policies, amendments) {
       reference: reference(entry),
       nearest: false,
       confidence,
-      score: Number(bestOperative.score.toFixed(3)),
+      score: Number(chosen.score.toFixed(3)),
     };
   }
 

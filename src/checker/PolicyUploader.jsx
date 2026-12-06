@@ -199,13 +199,13 @@ export default function PolicyUploader({ corpus, onLoad, onReset }) {
 
       <div className="uploader__status">
         <span>
-          {usingUpload ? 'Using your documents' : 'Using sample policies'} ·{' '}
+          {usingUpload ? 'Using your documents' : 'Mopane pack'} ·{' '}
           <strong>{stats.clauses}</strong> clauses · <strong>{stats.documents}</strong> documents ·{' '}
           <strong>{stats.amendments}</strong> amendments
         </span>
         {usingUpload && (
           <button type="button" className="link-button" onClick={onReset}>
-            Back to sample policies
+            Back to the Mopane pack
           </button>
         )}
       </div>

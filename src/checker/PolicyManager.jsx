@@ -115,7 +115,7 @@ export default function PolicyManager({ corpus, onCorpusChange }) {
             <input
               value={institution}
               onChange={(event) => setInstitutionDraft(event.target.value)}
-              placeholder="Sample University"
+              placeholder="Mopane University"
             />
           </label>
           <button type="submit" className="button button--ghost button--small">

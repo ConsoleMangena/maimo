@@ -1,92 +1,183 @@
 #!/usr/bin/env node
-// Turn a plain-text policy export into corpus JSON, using the same parser the
-// browser uploader uses.
+// Build the corpus JSON from the Stage 1 pack: 14 policy markdown files plus the
+// Amendments Register.
 //
-//   node scripts/ingest.mjs policy.txt --document AR --title "Academic Regulations" \
-//        --effective 2019-01-01 --out data/policies.json
+//   node scripts/ingest.mjs
 //
-//   node scripts/ingest.mjs register.txt --document AR --amendments \
-//        --register "Amendments Register, item 1 (2022)" --effective 2022-08-01 \
-//        --out data/amendments.json
-//
-// Close the PDF text export first (pdftotext -layout), then run this per document.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { basename } from 'node:path';
-import { parseClauses, parseAmendments } from '../src/lib/parse.js';
+// A clause is either a numbered section (`## 2.5 Hours`) or a bold statement
+// (`**2.5** text`). A register item becomes an extra version of the clause it
+// edits, with the wording already substituted, so the app keeps its single rule:
+// the newest version wins and a claim quoting an older one is FALSE.
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const args = process.argv.slice(2);
-const file = args.find((arg) => !arg.startsWith('--'));
+const ROOT = 'data/Hallucination-Hunt/Stage1-Tertiary-Hallucination-Hunt';
+const TEXT_DIR = join(ROOT, 'policies_text');
+const REGISTER_FILE = '99_amendments_register_2026.md';
+const OUT_POLICIES = 'data/policies.json';
+const OUT_AMENDMENTS = 'data/amendments.json';
 
-if (!file) {
-  console.error('usage: node scripts/ingest.mjs <file.txt> --document <ID> [--title <name>] [--amendments] [--out <json>]');
-  process.exit(1);
+const MONTHS = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7,
+  august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+const pad = (value) => String(value).padStart(2, '0');
+
+/** "1 March 2026" -> "2026-03-01" */
+function isoDate(text) {
+  const match = String(text).match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (!match) return null;
+  const month = MONTHS[match[2].toLowerCase()];
+  if (!month) return null;
+  return `${match[3]}-${pad(month)}-${pad(Number(match[1]))}`;
 }
 
-function flag(name, fallback = null) {
-  const index = args.indexOf(`--${name}`);
-  return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
-}
+const clean = (line) =>
+  line
+    .replace(/^\s*[-*]\s+/, '')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-const documentId = flag('document', 'DOC');
-const documentTitle = flag('title', basename(file).replace(/\.[^.]+$/, ''));
-const effectiveFrom = flag('effective', '1970-01-01');
-const out = flag('out', null);
-const isAmendments = args.includes('--amendments');
-const register = flag('register', documentTitle);
+/** One policy file -> one document and its clauses. */
+function parsePolicy(file) {
+  const code = file.match(/^\d+_([A-Z]{2,4})_/)?.[1] ?? file.slice(0, 3).toUpperCase();
+  const source = readFileSync(join(TEXT_DIR, file), 'utf8');
+  const lines = source.split(/\r?\n/);
 
-const text = readFileSync(file, 'utf8');
-const parsed = isAmendments ? parseAmendments(text) : parseClauses(text);
+  const heading = lines.find((line) => line.startsWith('# ')) ?? '';
+  const title = heading.replace(/^#\s*/, '').split('—').pop().trim();
+  const approved = source.match(/Approved by Senate:\s*([^\n·]+)/i)?.[1] ?? '';
+  const effective = isoDate(approved) ?? '1970-01-01';
 
-if (parsed.length === 0) {
-  console.error(`No numbered ${isAmendments ? 'amendments' : 'clauses'} found in ${file}.`);
-  process.exit(1);
-}
+  const clauses = [];
+  let current = null;
 
-if (!out) {
-  console.log(JSON.stringify(parsed, null, 2));
-  console.error(`\n${parsed.length} items parsed. Pass --out <file> to write them into the corpus.`);
-  process.exit(0);
-}
-
-const existing = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
-
-if (isAmendments) {
-  const base = existing ?? { register, amendments: [] };
-  base.amendments = base.amendments ?? [];
-  for (const item of parsed) {
-    const entry = {
-      id: `${documentId}-${item.number}-amd`,
-      register,
-      clause_ref: `${documentId}-${item.number}`,
-      effective_from: effectiveFrom,
-      text: item.text,
-    };
-    const at = base.amendments.findIndex((existingItem) => existingItem.clause_ref === entry.clause_ref);
-    if (at >= 0) base.amendments[at] = entry;
-    else base.amendments.push(entry);
+  for (const line of lines) {
+    const section = line.match(/^##\s+(\d+(?:\.\d+)+)\s+(.+?)\s*$/);
+    if (section) {
+      current = { number: section[1], title: section[2].trim(), body: [] };
+      clauses.push(current);
+      continue;
+    }
+    if (/^##\s+/.test(line)) {
+      current = null; // "## Policy statements" and any other banner heading
+      continue;
+    }
+    const statement = line.match(/^\*\*(\d+(?:\.\d+)+)\*\*\s*(.+)$/);
+    if (statement) {
+      current = { number: statement[1], title: '', body: [statement[2]] };
+      clauses.push(current);
+      continue;
+    }
+    if (!current) continue;
+    if (!line.trim()) continue;
+    current.body.push(clean(line));
   }
-  writeFileSync(out, `${JSON.stringify(base, null, 2)}\n`);
-  console.error(`Wrote ${base.amendments.length} amendments to ${out}`);
-} else {
-  const base = existing ?? { institution: 'University', documents: [], clauses: [] };
-  base.documents = base.documents ?? [];
-  if (!base.documents.some((doc) => doc.id === documentId)) {
-    base.documents.push({ id: documentId, title: documentTitle, version: flag('version', '') });
-  }
-  base.clauses = base.clauses ?? [];
-  for (const clause of parsed) {
-    const entry = {
-      id: `${documentId}-${clause.number}`,
-      document: documentId,
-      clause: clause.number,
-      title: clause.title,
-      effective_from: effectiveFrom,
-      text: clause.body.trim(),
-    };
-    const at = base.clauses.findIndex((existingClause) => existingClause.id === entry.id);
-    if (at >= 0) base.clauses[at] = entry;
-    else base.clauses.push(entry);
-  }
-  writeFileSync(out, `${JSON.stringify(base, null, 2)}\n`);
-  console.error(`Wrote ${base.clauses.length} clauses to ${out}`);
+
+  return {
+    code,
+    title,
+    effective,
+    clauses: clauses
+      .map((clause) => ({
+        id: `${code}-${clause.number}`,
+        document: code,
+        clause: clause.number,
+        title: clause.title,
+        text: clause.body.join(' ').replace(/\s+/g, ' ').trim(),
+      }))
+      .filter((clause) => clause.text.length >= 10),
+  };
 }
+
+/** Swap the quoted words inside one clause, once. */
+function replaceWords(text, from, to) {
+  const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(?<![\\w.])${escaped}(?![\\w.])`, 'i');
+  if (pattern.test(text)) {
+    const replaced = text.replace(pattern, to);
+    if (replaced !== text) return replaced;
+  }
+  const at = text.toLowerCase().indexOf(from.toLowerCase());
+  if (at === -1) return null;
+  return text.slice(0, at) + to + text.slice(at + from.length);
+}
+
+const FILES = readdirSync(TEXT_DIR).filter((file) => file.endsWith('.md') && file !== REGISTER_FILE).sort();
+const policies = FILES.map(parsePolicy);
+
+const documents = policies.map((policy) => ({
+  id: policy.code,
+  title: policy.title,
+  version: '2026',
+}));
+
+const clauses = policies.flatMap((policy) =>
+  policy.clauses.map((clause) => ({ ...clause, effective_from: policy.effective })),
+);
+
+const byClause = new Map(clauses.map((clause) => [clause.clause, clause]));
+
+const registerSource = readFileSync(join(TEXT_DIR, REGISTER_FILE), 'utf8');
+const amendments = [];
+const problems = [];
+
+for (const line of registerSource.split(/\r?\n/)) {
+  const item = line.match(/^\*\*(A\d+)\*\*\s*—\s*(.+)$/);
+  if (!item) continue;
+
+  const [, id, rest] = item;
+  const target = rest.match(/clause\s+(\d+(?:\.\d+)*)/i)?.[1];
+  const effective = isoDate(rest);
+  const swap = rest.match(/the words\s+[“"'](.+?)[”"']\s+are replaced by\s+[“"'](.+?)[”"']/i);
+
+  if (!target || !effective || !swap) {
+    problems.push(`${id}: could not read the item`);
+    continue;
+  }
+
+  const clause = byClause.get(target);
+  if (!clause) {
+    problems.push(`${id}: clause ${target} not found`);
+    continue;
+  }
+
+  const text = replaceWords(clause.text, swap[1], swap[2]);
+  if (!text) {
+    problems.push(`${id}: "${swap[1]}" not found in clause ${target}`);
+    continue;
+  }
+
+  amendments.push({
+    id,
+    register: `Amendments Register 2026 (${id})`,
+    clause_ref: clause.id,
+    effective_from: effective,
+    text,
+    note: `"${swap[1]}" replaced by "${swap[2]}"`,
+  });
+}
+
+if (problems.length) {
+  console.error('Problems:');
+  for (const problem of problems) console.error(`  - ${problem}`);
+}
+
+const corpus = {
+  institution: 'Mopane University',
+  documents,
+  clauses,
+};
+
+writeFileSync(OUT_POLICIES, `${JSON.stringify(corpus, null, 2)}\n`);
+writeFileSync(
+  OUT_AMENDMENTS,
+  `${JSON.stringify({ register: 'Amendments Register 2026', amendments }, null, 2)}\n`,
+);
+
+console.log(`documents  ${documents.length}`);
+console.log(`clauses    ${clauses.length}`);
+console.log(`amendments ${amendments.length}`);
+console.log(`wrote      ${OUT_POLICIES}, ${OUT_AMENDMENTS}`);

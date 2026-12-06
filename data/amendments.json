@@ -1,27 +1,101 @@
 {
-  "register": "Sample Amendments Register",
-  "note": "SAMPLE — each item replaces the text of a base clause from its effective date. The base text is kept so claims that repeat a superseded rule can be marked FALSE.",
+  "register": "Amendments Register 2026",
   "amendments": [
     {
-      "id": "AMD-1",
-      "register": "Amendments Register, item 1 (2022)",
-      "clause_ref": "AR-4.2",
-      "effective_from": "2022-08-01",
-      "text": "Work submitted after the published deadline is subject to a penalty of 10% of the total available mark per working day, up to a maximum of 50%. Work submitted more than three working days late will receive a mark of zero."
+      "id": "A1",
+      "register": "Amendments Register 2026 (A1)",
+      "clause_ref": "ADM-1.7",
+      "effective_from": "2026-03-01",
+      "text": "Late registration attracts a non-refundable penalty of USD 40.",
+      "note": "\"USD 25\" replaced by \"USD 40\""
     },
     {
-      "id": "AMD-2",
-      "register": "Amendments Register, item 2 (2023)",
-      "clause_ref": "AA-3.4",
-      "effective_from": "2023-01-01",
-      "text": "Applications for special consideration must be submitted within five working days of the affected assessment and must be supported by documentary evidence."
+      "id": "A2",
+      "register": "Amendments Register 2026 (A2)",
+      "clause_ref": "FEE-2.4",
+      "effective_from": "2026-01-01",
+      "text": "At least 60% of the semester tuition fee must be paid before registration is confirmed.",
+      "note": "\"50%\" replaced by \"60%\""
     },
     {
-      "id": "AMD-3",
-      "register": "Amendments Register, item 3 (2024)",
-      "clause_ref": "AR-13.1",
-      "effective_from": "2024-02-01",
-      "text": "A full-time student may enrol in a maximum of 150 credits per academic year. Enrolment above this limit requires written approval from the Head of Department."
+      "id": "A3",
+      "register": "Amendments Register 2026 (A3)",
+      "clause_ref": "ASM-3.6",
+      "effective_from": "2026-05-01",
+      "text": "Candidates arriving more than 15 minutes after the start of an examination are not admitted.",
+      "note": "\"30 minutes\" replaced by \"15 minutes\""
+    },
+    {
+      "id": "A4",
+      "register": "Amendments Register 2026 (A4)",
+      "clause_ref": "APL-4.4",
+      "effective_from": "2026-03-01",
+      "text": "An appeal against a final result must be lodged within 14 working days of the publication of results.",
+      "note": "\"10 working days\" replaced by \"14 working days\""
+    },
+    {
+      "id": "A5",
+      "register": "Amendments Register 2026 (A5)",
+      "clause_ref": "INT-5.5",
+      "effective_from": "2026-02-01",
+      "text": "A similarity score above 20% triggers review by the module leader; the score alone does not establish misconduct.",
+      "note": "\"25%\" replaced by \"20%\""
+    },
+    {
+      "id": "A6",
+      "register": "Amendments Register 2026 (A6)",
+      "clause_ref": "LIB-8.7",
+      "effective_from": "2026-01-01",
+      "text": "Overdue standard loans incur a fine of USD 0.50 per item per day.",
+      "note": "\"USD 0.20\" replaced by \"USD 0.50\""
+    },
+    {
+      "id": "A7",
+      "register": "Amendments Register 2026 (A7)",
+      "clause_ref": "ICT-9.4",
+      "effective_from": "2026-04-01",
+      "text": "Passwords for University accounts must be at least 14 characters long.",
+      "note": "\"12\" replaced by \"14\""
+    },
+    {
+      "id": "A8",
+      "register": "Amendments Register 2026 (A8)",
+      "clause_ref": "DPP-10.8",
+      "effective_from": "2026-06-01",
+      "text": "CCTV footage is retained for 14 days unless required for an investigation.",
+      "note": "\"31 days\" replaced by \"14 days\""
+    },
+    {
+      "id": "A9",
+      "register": "Amendments Register 2026 (A9)",
+      "clause_ref": "ACC-7.7",
+      "effective_from": "2026-02-01",
+      "text": "Overnight guests are not permitted; day visitors must leave by 20:00.",
+      "note": "\"21:00\" replaced by \"20:00\""
+    },
+    {
+      "id": "A10",
+      "register": "Amendments Register 2026 (A10)",
+      "clause_ref": "BUR-12.5",
+      "effective_from": "2026-11-01",
+      "text": "Applicants must have a household income below USD 800 per month.",
+      "note": "\"USD 600\" replaced by \"USD 800\""
+    },
+    {
+      "id": "A11",
+      "register": "Amendments Register 2026 (A11)",
+      "clause_ref": "HSW-13.5",
+      "effective_from": "2026-01-01",
+      "text": "Counselling sessions are free and limited to eight sessions per semester, with further sessions by referral.",
+      "note": "\"six\" replaced by \"eight\""
+    },
+    {
+      "id": "A12",
+      "register": "Amendments Register 2026 (A12)",
+      "clause_ref": "ETH-14.9",
+      "effective_from": "2026-07-01",
+      "text": "Research data must be retained for at least ten years after publication.",
+      "note": "\"five years\" replaced by \"ten years\""
     }
   ]
 }
