@@ -1,12 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Checker from './checker/Checker.jsx';
+import LoginScreen from './checker/LoginScreen.jsx';
 import policies from '../data/policies.json';
 import amendments from '../data/amendments.json';
+import { currentUser, signOut } from './lib/auth.js';
 
 // The pack is bundled at build time: no upload, no editing, nothing stored.
 const CORPUS = { policies, amendments };
 
 export default function App() {
+  // undefined = still asking the server, null = signed out, object = signed in.
+  const [user, setUser] = useState(undefined);
   const counts = {
     documents: policies.documents?.length ?? 0,
     clauses: policies.clauses?.length ?? 0,
@@ -17,6 +21,21 @@ export default function App() {
   useEffect(() => {
     document.title = `${institution} — Hallucination Hunt`;
   }, [institution]);
+
+  useEffect(() => {
+    let live = true;
+    currentUser()
+      .then((found) => live && setUser(found))
+      .catch(() => live && setUser(null));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function leave() {
+    await signOut();
+    setUser(null);
+  }
 
   return (
     <>
@@ -41,7 +60,17 @@ export default function App() {
                 <span className="wordmark__office">Academic Policy Office</span>
               </span>
             </div>
-            <span className="masthead__chip">Policy compliance desk</span>
+
+            {user ? (
+              <div className="session">
+                <span className="session__who">{user.name}</span>
+                <button type="button" className="link-button" onClick={leave}>
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <span className="masthead__chip">Policy compliance desk</span>
+            )}
           </div>
 
           <h1>Hallucination Hunt</h1>
@@ -68,7 +97,15 @@ export default function App() {
       </header>
 
       <main className="page-main">
-        <Checker corpus={CORPUS} />
+        {user === undefined ? (
+          <section className="results results--empty">
+            <p className="hint">Checking your session…</p>
+          </section>
+        ) : user ? (
+          <Checker corpus={CORPUS} />
+        ) : (
+          <LoginScreen institution={institution} onSignedIn={setUser} />
+        )}
       </main>
 
       <footer className="page-footer">

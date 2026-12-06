@@ -18,6 +18,9 @@ Keep the black window open while you use the checker. Close it to stop.
 The first run asks for the CAIMEX key: Notepad opens `.env`, paste the key after
 `CAIMEX_API_KEY=`, save, close Notepad. Nothing else to install or configure.
 
+It also creates `data/app.db` and seeds the SQLite user table, so the sign-in screen accepts
+`demo@mopane.ac.zw` / `hallucination` straight away.
+
 For development:
 
 ```bash
@@ -27,6 +30,60 @@ npm test                     # engine + 84 labelled claims, parser and corpus ch
 npm run build && npm start   # production on http://localhost:8787
 npm start                    # server only, after a build
 ```
+
+## Signing in
+
+Nothing shows until you sign in. Accounts live in SQLite (`data/app.db`), a session is an
+HttpOnly cookie, and the AI review returns `401` to anyone without one.
+
+**Sample account** — seeded on first boot, also printed on the login screen:
+
+```text
+email     demo@mopane.ac.zw
+password  hallucination
+```
+
+The login card has a **Use the sample account** button, so a demo is one click.
+
+**The table**
+
+```sql
+users(id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT, password_hash TEXT, created_at TEXT)
+```
+
+Passwords are `scrypt` hashes with a random salt per user — never stored in plain text.
+
+**Adding a user**
+
+```bash
+node -e "import('./auth.mjs').then(({ createAuth }) => {
+  const auth = createAuth();
+  auth.createUser({ email: 'registrar@mopane.ac.zw', name: 'Registrar', password: 'policy-2026' });
+  auth.close();
+})"
+```
+
+**Routes**
+
+| Route | Method | Answer |
+| --- | --- | --- |
+| `/api/auth/login` | `POST` `{email, password}` | `200 {user}` + `Set-Cookie`, `401` on bad credentials, `429` after 8 tries in 5 minutes |
+| `/api/auth/me` | `GET` | `200 {user}` or `401` |
+| `/api/auth/logout` | `POST` | `200` + expired cookie |
+
+**Settings**
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `AUTH_DB` | `data/app.db` | where the SQLite file lives |
+| `SESSION_SECRET` | generated into `.session-secret` | signs the session cookie |
+| `COOKIE_SECURE=1` | off | adds `Secure` when you serve over HTTPS through a proxy |
+
+Sessions last seven days. The database file and `.session-secret` are gitignored — they are
+per-machine, not part of the repo.
+
+**Node** — `node:sqlite` is built in from Node 24, so this project now needs **Node 24 or
+newer** (Node 22.5+ also works when started with `--experimental-sqlite`).
 
 ## How a check works
 
@@ -153,6 +210,8 @@ below 95%.
 | What | Where | Kept after reload |
 | --- | --- | --- |
 | Policies and register | bundled at build time from `data/policies.json` and `data/amendments.json` | they never change |
+| Accounts and password hashes | `data/app.db` (SQLite) | yes |
+| Session | HttpOnly cookie `hc_session`, signed with `.session-secret` | 7 days |
 | Connection settings (route, agent id, model) | `localStorage` key `hc.agent.v1` | yes |
 | The answer you pasted | the page's memory only | no |
 | CAIMEX key | `.env`, on the server | yes, by design |
@@ -348,7 +407,7 @@ server in step 3.
 
    | Field | Value |
    | --- | --- |
-   | Node.js version | 20 or newer if offered — the server itself needs 18+ |
+   | Node.js version | 24 or newer — the SQLite login needs `node:sqlite` |
    | Application mode | Production |
    | Application root | `maimo` (the folder you cloned or uploaded into) |
    | Application URL | `maimo.eineva.co.zw` (leave the path box empty so it serves at `/`) |
@@ -371,6 +430,12 @@ server in step 3.
    | --- | --- |
    | `CAIMEX_API_KEY` | your workspace key |
    | `VITE_CAIMEX_MODE` | `chat` (optional, only read while building) |
+   | `AUTH_DB` | `data/app.db` in the app root, or an absolute path outside it |
+   | `SESSION_SECRET` | a long random string, so sessions survive a restart |
+   | `COOKIE_SECURE` | `1`, since the site is served over HTTPS |
+
+   The app writes `data/app.db` on first boot and seeds the sample account there. If the folder
+   is not writable, point `AUTH_DB` at a path the account can write to.
 
 5. **Restart** the application.
 
@@ -414,9 +479,10 @@ they picked, so a regression is visible immediately.
 data/              Mopane pack (policies_text, practice items, labels) + generated corpus JSON
 scripts/           ingest.mjs (pack → corpus JSON), eval.mjs (score the pack), tests
 scripts/lib/       labels.mjs, the reader shared by eval and the engine test
-src/checker/       Checker, ClaimCard, AgentSettings, AiReview
-src/lib/           engine, text, samples, caimex, settings
-server.mjs         production: built app + API proxy
+src/checker/       Checker, LoginScreen, ClaimCard, AgentSettings, AiReview
+src/lib/           engine, text, samples, caimex, settings, auth
+auth.mjs           SQLite users, scrypt hashes and signed session cookies
+server.mjs         production: sign-in routes, built app, API proxy
 start.cmd          double-click launcher: install, build, serve, open browser
 .env.example       template for .env (key, route defaults)
 ```

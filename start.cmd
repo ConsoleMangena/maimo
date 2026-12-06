@@ -22,8 +22,7 @@ for /f "tokens=1,2 delims=." %%a in ('node -p "process.versions.node"') do (
   set "NODE_MINOR=%%b"
 )
 if not defined NODE_MAJOR goto :need_node
-if %NODE_MAJOR% LSS 20 goto :old_node
-if %NODE_MAJOR% EQU 20 if %NODE_MINOR% LSS 6 goto :old_node
+if %NODE_MAJOR% LSS 24 goto :old_node
 echo  [1/4] Node.js %NODE_MAJOR%.%NODE_MINOR% found.
 
 rem ---------- 2. Packages -------------------------------------
@@ -113,7 +112,7 @@ exit /b 1
 
 :old_node
 echo.
-echo   Node.js %NODE_MAJOR%.%NODE_MINOR% is too old. Version 20.6 or newer is required.
+echo   Node.js %NODE_MAJOR%.%NODE_MINOR% is too old. Version 24 or newer is required (it has SQLite built in).
 echo   Install the LTS version from https://nodejs.org and double-click this file again.
 echo.
 pause

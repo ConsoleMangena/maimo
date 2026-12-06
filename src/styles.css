@@ -273,6 +273,101 @@ body {
   color: var(--false);
 }
 
+/* ---------------- sign in ---------------- */
+.session {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.session__who {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.login {
+  max-width: 470px;
+  margin: 0 auto 16px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.login__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.login__head h2 {
+  margin: 4px 0 6px;
+  font-size: 1.15rem;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.login__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.login__form input {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 9px 11px;
+  color: var(--ink);
+  background: #fdfdfb;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+}
+
+.login__form input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+.login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.login__sample {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.login__sample code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #efeee6;
+  color: var(--ink);
+}
+
 /* ---------------- checker ---------------- */
 .checker {
   display: flex;

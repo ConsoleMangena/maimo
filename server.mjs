@@ -1,11 +1,13 @@
-// Zero-dependency production server: serves the built React app and proxies
-// /api/v1/* to the CAIMEx API, attaching the key server-side.
+// Zero-dependency production server: serves the built React app, handles the
+// sign-in routes from auth.mjs and proxies /api/v1/* to the CAIMEx API,
+// attaching the key server-side.
 //
 // The key is read from the environment (node --env-file=.env) and is never
 // written into a response, so the browser bundle cannot leak it.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { createAuth, SAMPLE_ACCOUNT } from './auth.mjs';
 
 // cPanel/Passenger can pass a socket path instead of a port number, so keep the
 // raw value and only convert it when it really is numeric.
@@ -124,9 +126,19 @@ async function serveStatic(req, res) {
   }
 }
 
-createServer((req, res) => {
-  // Only the versioned API surface is proxied; nothing else is forwarded.
+const auth = createAuth();
+
+createServer(async (req, res) => {
+  // Sign in, sign out, "who am I" — handled before anything else.
+  if (await auth.handle(req, res)) return;
+
   if (req.url.startsWith('/api/v1/')) {
+    // The AI review spends workspace credit, so it needs a signed-in visitor.
+    if (!auth.userFrom(req)) {
+      res.writeHead(401, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ detail: 'Sign in to use the AI review.' }));
+      return;
+    }
     proxy(req, res);
     return;
   }
@@ -139,4 +151,8 @@ createServer((req, res) => {
 }).listen(PORT, () => {
   const where = typeof PORT === 'number' ? `http://localhost:${PORT}` : `socket ${PORT}`;
   console.log(`[server] ${where}  (proxy: ${UPSTREAM}/v1/*)`);
+  console.log(`[auth]   users in ${process.env.AUTH_DB || 'data/app.db'}`);
+  if (auth.seeded) {
+    console.log(`[auth]   sample account ${SAMPLE_ACCOUNT.email} / ${SAMPLE_ACCOUNT.password}`);
+  }
 });
