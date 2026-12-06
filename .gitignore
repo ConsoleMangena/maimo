@@ -4,6 +4,7 @@ node_modules/
 *.log
 # local archives (can contain .env)
 *.zip
-data/app.db
-data/app.db-*
+# the seeded test database is committed; its WAL sidecars are not
+data/app.db-wal
+data/app.db-shm
 .session-secret
