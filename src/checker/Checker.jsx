@@ -5,6 +5,7 @@ import { loadAgentConfig } from '../lib/settings.js';
 import ClaimCard from './ClaimCard.jsx';
 import AiReview from './AiReview.jsx';
 import AgentSettings from './AgentSettings.jsx';
+import CopyButton from './CopyButton.jsx';
 
 /**
  * The policy set is bundled, so there is nothing to upload or edit: the page
@@ -20,6 +21,7 @@ export default function Checker({ corpus }) {
   const [text, setText] = useState('');
   const [result, setResult] = useState(null);
   const [showAll, setShowAll] = useState(false);
+  const [showFix, setShowFix] = useState(false);
 
   const hidden = Math.max(0, EXAMPLES.length - VISIBLE_EXAMPLES);
   const examples = showAll ? EXAMPLES : EXAMPLES.slice(0, VISIBLE_EXAMPLES);
@@ -101,6 +103,44 @@ export default function Checker({ corpus }) {
             <span className="count count--false">{result.summary.false} FALSE</span>
             <span className="hint"> · checked against {result.stats.clauses} clauses</span>
           </div>
+
+          {result.summary.false > 0 && (
+            <div className="results__fix">
+              <button
+                type="button"
+                className="button button--primary button--small"
+                onClick={() => setShowFix((value) => !value)}
+                aria-expanded={showFix}
+              >
+                {showFix ? 'Hide corrected answer' : 'Correct the answer'}
+              </button>
+              <span className="hint">
+                Replaces every FALSE claim with the clause sentence, keeps the TRUE ones.
+              </span>
+
+              {showFix && (
+                <div className="fix">
+                  <pre className="fix__answer">
+                    {result.claims
+                      .map((claim) =>
+                        claim.verdict === 'TRUE' ? claim.claim : claim.correction ?? null,
+                      )
+                      .filter(Boolean)
+                      .join('\n')}
+                  </pre>
+                  <CopyButton
+                    label="Copy corrected answer"
+                    text={result.claims
+                      .map((claim) =>
+                        claim.verdict === 'TRUE' ? claim.claim : claim.correction ?? null,
+                      )
+                      .filter(Boolean)
+                      .join('\n')}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
           {result.claims.length === 0 && (
             <p className="hint">No claims found — paste at least one full sentence.</p>

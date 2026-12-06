@@ -149,6 +149,13 @@ sentence closest to the claim, then these contradictions are tested in order:
 If none fires, the claim is **TRUE** and that sentence is quoted. Confidence is read off the
 score: high at 0.45 and above, medium from 0.28, low below.
 
+**Correcting a hallucination.** Every FALSE claim carries a **Correct this claim** button that
+opens the sentence the clause actually states, with **Copy correction** — the quote is the fix,
+nothing is generated. When no clause supports the claim at all, the button says so and tells you
+to delete it. Above the list, **Correct the answer** rebuilds the whole answer: TRUE claims stay
+verbatim, FALSE claims are replaced by their clause sentence, unsupported ones are dropped, and
+**Copy corrected answer** takes the result away.
+
 **When nothing matches**, the verdict is **FALSE** with *no support* and the nearest clause
 shown as context — never a made-up citation.
 

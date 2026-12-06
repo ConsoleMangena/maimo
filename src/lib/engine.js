@@ -444,7 +444,15 @@ export function createChecker(policies, amendments) {
   return {
     corpus,
     check(answer) {
-      const claims = splitClaims(answer).map(judge);
+      // A FALSE claim that lost to a real clause gets the sentence it should
+      // have said; "no support" claims get nothing to copy.
+      const claims = splitClaims(answer)
+        .map(judge)
+        .map((claim) =>
+          claim.verdict === 'FALSE' && !claim.nearest && claim.quote
+            ? { ...claim, correction: claim.quote }
+            : claim,
+        );
       return {
         claims,
         summary: {
