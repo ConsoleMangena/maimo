@@ -123,6 +123,12 @@ The policies are **bundled** — the app has no upload box and no editor, so the
 change the rules mid-demo. To change a policy: edit the markdown in `policies_text/`, run
 `node scripts/ingest.mjs`, then `npm run build`.
 
+The answer box carries six example bubbles instead of one sample dump, one per verdict path:
+*Supported rule* (TRUE), *Wrong clause* (FALSE — misattributed), *Out of date* (FALSE —
+superseded), *Wrong time* (FALSE — 18:00 against 17:00), *Invented rule* (FALSE — no support) and
+*Whole answer* (5 claims, 4 TRUE, 1 FALSE). Each click fills the box and checks it, so a demo
+never waits on a paste.
+
 ### How well it does
 
 `node scripts/eval.mjs` on the 84 labelled claims:
@@ -286,7 +292,8 @@ opens the page source.
 ### Check that it worked
 
 1. Connection card → **Test connection** → `Connected · <your name> · <model>`.
-2. **Check claims** on a sample answer — no AI involved, so this must work first.
+2. Tap an example bubble — *Supported rule*, *Wrong clause*, *Out of date*, *Wrong time*,
+   *Invented rule* or *Whole answer*. No AI involved, so this must work first.
 3. **Review with CAIMEX** → a count of agreements, not an error.
 4. If step 3 says `HTTP 402`, top up the workspace or switch the route to gateway.
 

@@ -288,6 +288,50 @@ body {
   color: var(--faint);
 }
 
+/* example bubbles under the label */
+.examples {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: -2px 0 2px;
+}
+
+.examples__label {
+  font-size: 0.74rem;
+  color: var(--faint);
+}
+
+.examples__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example {
+  font: inherit;
+  font-size: 0.76rem;
+  line-height: 1;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.example:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: #f1f7f4;
+}
+
+.example:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .checker textarea {
   width: 100%;
   resize: vertical;
@@ -588,6 +632,12 @@ body {
 
   .checker__buttons {
     width: 100%;
+  }
+
+  .examples {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
   .checker__buttons .button {

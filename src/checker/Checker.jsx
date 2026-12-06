@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { createChecker } from '../lib/engine.js';
-import { SAMPLE_ANSWER } from '../lib/samples.js';
+import { EXAMPLES } from '../lib/samples.js';
 import { loadAgentConfig } from '../lib/settings.js';
 import ClaimCard from './ClaimCard.jsx';
 import AiReview from './AiReview.jsx';
@@ -27,6 +27,11 @@ export default function Checker({ corpus }) {
     if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) check(event);
   }
 
+  function useExample(example) {
+    setText(example.text);
+    setResult(checker.check(example.text));
+  }
+
   return (
     <>
       <AgentSettings config={agent} onChange={setAgent} />
@@ -35,6 +40,22 @@ export default function Checker({ corpus }) {
         <label className="checker__label" htmlFor="answer">
           Paste an AI-written answer
         </label>
+        <div className="examples">
+          <span className="examples__label">Or tap an example</span>
+          <div className="examples__row">
+            {EXAMPLES.map((example) => (
+              <button
+                key={example.label}
+                type="button"
+                className="example"
+                onClick={() => useExample(example)}
+                title="Fills the box and checks it"
+              >
+                {example.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <textarea
           id="answer"
           value={text}
@@ -47,16 +68,6 @@ export default function Checker({ corpus }) {
         <div className="checker__actions">
           <span className="hint">⌘/Ctrl + Enter to check</span>
           <div className="checker__buttons">
-            <button
-              type="button"
-              className="button button--ghost"
-              onClick={() => {
-                setText(SAMPLE_ANSWER);
-                setResult(checker.check(SAMPLE_ANSWER));
-              }}
-            >
-              Load sample answer
-            </button>
             <button type="submit" className="button button--primary" disabled={!text.trim()}>
               Check claims
             </button>
