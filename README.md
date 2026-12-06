@@ -250,22 +250,36 @@ otherwise you would edit text the checker never uses.
 Changes apply on the next check and survive a reload. *Back to sample policies* resets to the
 demo set.
 
-## Deploy on cPanel
+## Deploy on cPanel (`maimo.eineva.co.zw`)
 
 The whole backend is one Node process: it serves the built files and proxies the API. cPanel runs
 it through Passenger, under **Setup Node.js App** in the Software section.
 
-### Before you upload
+### Before you start
 
-- The plan must offer **Setup Node.js App**. Without it, upload `dist/` on its own: the checker
-  works, only the AI review needs the proxy.
-- Use a **domain or subdomain root**. Built asset paths start with `/assets/…`, so the app cannot
-  live at `yourdomain.com/checker`.
+- The plan must offer **Setup Node.js App**. Without it, upload `dist/` on its own into the
+  subdomain's document root: the checker works, only the AI review needs the proxy.
+- Use the **subdomain root** (`https://maimo.eineva.co.zw`). Built asset paths start with
+  `/assets/…`, so the app cannot live in a subfolder such as `eineva.co.zw/maimo`.
 - **Never upload `.env`.** The key belongs in cPanel's environment variables, outside the web root.
 
-### What to upload
+### 1. Create the subdomain in cPanel
 
-Everything except `node_modules/`, `dist/`, `.git/`, `.env` and `*.zip`:
+1. Open cPanel -> **Domains** -> **Create A New Domain**.
+2. Enter `maimo.eineva.co.zw` and leave **Share document root** unchecked (so it gets its own
+   folder, outside `public_html`).
+3. Ensure DNS points `maimo.eineva.co.zw` to the server and run **SSL/TLS Status** (AutoSSL) so
+   `https://maimo.eineva.co.zw` serves over HTTPS.
+
+### 2. Get the code onto the server
+
+Clone the repository into `~/maimo` (via cPanel **Git™ Version Control** or SSH):
+
+```bash
+git clone https://github.com/ConsoleMangena/maimo.git ~/maimo
+```
+
+Or upload everything except `node_modules/`, `dist/`, `.git/`, `.env` and `*.zip` into `~/maimo`:
 
 ```text
 index.html  package.json  package-lock.json  vite.config.js  server.mjs
@@ -275,7 +289,7 @@ src/  data/  scripts/
 Add `dist/` too if you build on your machine with `npm run build`; otherwise build it on the
 server in step 3.
 
-### Steps
+### 3. Create the Node.js application
 
 1. cPanel -> **Setup Node.js App** -> **Create application**.
 2. Fill in:
@@ -284,13 +298,14 @@ server in step 3.
    | --- | --- |
    | Node.js version | 20 or newer if offered — the server itself needs 18+ |
    | Application mode | Production |
-   | Application root | `hackathon` (the folder you uploaded into) |
-   | Application URL | your domain or subdomain |
+   | Application root | `maimo` (the folder you cloned or uploaded into) |
+   | Application URL | `maimo.eineva.co.zw` (leave the path box empty so it serves at `/`) |
    | Application startup file | `server.mjs` |
 
-3. Install and build. With a terminal, use the `source …nodevenv…` line the panel prints, then:
+3. Install and build. With a terminal, run the `source …nodevenv…` line the panel prints, then:
 
    ```bash
+   cd ~/maimo
    npm ci
    npm run build
    ```
@@ -312,21 +327,23 @@ falls back to 8787 when you run it locally.
 
 ### Check it
 
-1. Open the application URL — the checker must load, no key involved.
+1. Open `https://maimo.eineva.co.zw` — the checker must load, no key involved.
 2. Connection card -> **Test connection** -> `Connected · 3 models available on this key`.
 3. Check claims, then Review with CAIMEX. `HTTP 402` means an empty workspace balance, not a
    broken deploy.
 
 ### Updating later
 
-Upload the changed files, run `npm run build` again (or upload the new `dist/`), then **Restart**.
+Pull (`git pull`) or upload the changed files into `~/maimo`, run `npm ci` (if `package.json`
+changed) and `npm run build` (or upload the new `dist/`), then **Restart** in **Setup Node.js App**.
 
 ### When something is wrong
 
 | Symptom | Cause |
 | --- | --- |
-| 503 or a Passenger error page | wrong startup file, or the app crashed — read `stderr.log` in the app folder |
-| Blank page, `/assets/…` 404 | served from a subfolder instead of a domain or subdomain root |
+| 503 or a Passenger error page | wrong startup file, or the app crashed — read `stderr.log` in `~/maimo` |
+| Directory listing or cPanel default page on `maimo.eineva.co.zw` | **Application URL** path is not empty, or the subdomain was not created under **Domains** |
+| Blank page, `/assets/…` 404 | served from a subfolder instead of the `maimo.eineva.co.zw` root |
 | `CAIMEX_API_KEY is not set` in the log | environment variable missing, or no restart since adding it |
 | `npm: command not found` | the virtualenv is not active — use the `source` line the panel prints |
 
