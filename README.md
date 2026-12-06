@@ -127,7 +127,8 @@ The answer box carries six example bubbles instead of one sample dump, one per v
 *Supported rule* (TRUE), *Wrong clause* (FALSE — misattributed), *Out of date* (FALSE —
 superseded), *Wrong time* (FALSE — 18:00 against 17:00), *Invented rule* (FALSE — no support) and
 *Whole answer* (5 claims, 4 TRUE, 1 FALSE). Each click fills the box and checks it, so a demo
-never waits on a paste.
+never waits on a paste. Four bubbles fit on one line; **Show 2 more** reveals the rest and
+**Show fewer** folds them back, so adding a seventh example needs no layout work.
 
 ### How well it does
 

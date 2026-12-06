@@ -332,6 +332,18 @@ body {
   outline-offset: 2px;
 }
 
+/* the button that reveals the examples that do not fit on one line */
+.example--reveal {
+  border-style: dashed;
+  border-color: var(--brand);
+  color: var(--brand);
+  background: transparent;
+}
+
+.example--reveal:hover {
+  background: #eef6f2;
+}
+
 .checker textarea {
   width: 100%;
   resize: vertical;

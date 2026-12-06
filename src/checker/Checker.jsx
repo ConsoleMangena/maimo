@@ -10,11 +10,19 @@ import AgentSettings from './AgentSettings.jsx';
  * The policy set is bundled, so there is nothing to upload or edit: the page
  * only takes an answer and judges it against the pack.
  */
+
+// Four bubbles is what fits on one line; the rest hide behind the reveal button.
+const VISIBLE_EXAMPLES = 4;
+
 export default function Checker({ corpus }) {
   const checker = useMemo(() => createChecker(corpus.policies, corpus.amendments), [corpus]);
   const [agent, setAgent] = useState(loadAgentConfig);
   const [text, setText] = useState('');
   const [result, setResult] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const hidden = Math.max(0, EXAMPLES.length - VISIBLE_EXAMPLES);
+  const examples = showAll ? EXAMPLES : EXAMPLES.slice(0, VISIBLE_EXAMPLES);
 
   function check(event) {
     event?.preventDefault();
@@ -43,7 +51,7 @@ export default function Checker({ corpus }) {
         <div className="examples">
           <span className="examples__label">Or tap an example</span>
           <div className="examples__row">
-            {EXAMPLES.map((example) => (
+            {examples.map((example) => (
               <button
                 key={example.label}
                 type="button"
@@ -54,6 +62,16 @@ export default function Checker({ corpus }) {
                 {example.label}
               </button>
             ))}
+            {hidden > 0 && (
+              <button
+                type="button"
+                className="example example--reveal"
+                onClick={() => setShowAll((open) => !open)}
+                aria-expanded={showAll}
+              >
+                {showAll ? 'Show fewer' : `Show ${hidden} more`}
+              </button>
+            )}
           </div>
         </div>
         <textarea
